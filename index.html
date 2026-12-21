@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Propuesta · Auto Gallery Premium</title>
+<style>
+:root{
+  --ink:#17171a;--mut:#6a6a72;--line:#e5e5ea;--bg:#f6f6f7;--card:#fff;
+  --red:#c8242b;--red2:#9e1b21;--ok:#1d7a3e;--warn:#b26a00;--bad:#c62828;
+  --dk:#0d0d0f;--dk2:#16161a;--dk3:#202026;--dkline:#2c2c33;--dkmut:#9a9aa5;
+  --cond:"Bahnschrift SemiCondensed","Bahnschrift","Oswald","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{overflow-x:clip}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+button{font:inherit;cursor:pointer}
+a{color:var(--red2)}
+img{max-width:100%;display:block}
+
+/* ---------- barra superior y pestañas ---------- */
+.top{position:sticky;top:0;z-index:50;background:#111;color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.top-in{max-width:1280px;margin:0 auto;padding:10px 20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.brand{display:flex;align-items:center;gap:12px;padding-bottom:8px}
+.brand img{height:22px}
+.brand span{font-size:13px;color:#aaa;border-left:1px solid #333;padding-left:12px}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{background:none;border:0;color:#bbb;padding:10px 14px 12px;font-size:14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+.tab-btn:hover{color:#fff}
+.tab-btn.on{color:#fff;border-bottom-color:var(--red)}
+.tab-btn small{display:inline-block;background:#333;color:#ddd;border-radius:4px;padding:0 5px;margin-right:6px;font-size:11px}
+.tab-btn.on small{background:var(--red);color:#fff}
+section.tab{display:none}
+section.tab.on{display:block}
+
+/* ---------- páginas de texto (hoy / plan) ---------- */
+.page{max-width:1080px;margin:0 auto;padding:36px 22px 80px}
+.kicker{font:700 12px/1 var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+h1.big{font:700 40px/1.1 var(--cond);margin:8px 0 10px;letter-spacing:.01em}
+.lead{font-size:18px;color:#3a3a40;max-width:780px;margin:0 0 8px}
+h2.sec{font:700 26px/1.2 var(--cond);margin:46px 0 14px;letter-spacing:.01em}
+h3{font-size:17px;margin:0 0 6px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card p{margin:6px 0}
+.card ul{margin:6px 0;padding-left:18px}
+.card li{margin:3px 0}
+.kpi b{display:block;font:700 30px/1.1 var(--cond)}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi.bad b{color:var(--bad)} .kpi.good b{color:var(--ok)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.p-red{background:#fdeaea;color:var(--bad)} .p-amb{background:#fff2dc;color:var(--warn)} .p-grn{background:#e6f4ea;color:var(--ok)} .p-gry{background:#eeeef1;color:#555}
+.lst-ok li::marker{content:"✓  ";color:var(--ok);font-weight:700}
+.lst-ko li::marker{content:"✕  ";color:var(--bad);font-weight:700}
+.quote{border-left:3px solid var(--red);background:#fff;padding:10px 14px;border-radius:0 10px 10px 0;margin:8px 0;font-size:15px}
+.quote small{display:block;color:var(--mut);margin-top:4px}
+.note{font-size:14px;color:var(--mut)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:11px 18px;font-weight:700;font-size:15px;text-decoration:none}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-dark{background:#1b1b1f;color:#fff}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.bars{display:grid;grid-template-columns:40px 1fr 34px;gap:6px 10px;align-items:center;font-size:14px}
+.bar{height:12px;border-radius:3px;background:var(--red)}
+
+/* plan */
+.axis{display:grid;grid-template-columns:56px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.axis .n{width:56px;height:56px;border-radius:14px;background:#111;color:#fff;display:grid;place-items:center;font:700 26px/1 var(--cond)}
+.axis h3{font:700 22px/1.2 var(--cond);margin:2px 0 4px}
+.psr{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.psr>div{border-radius:10px;padding:12px 14px;font-size:15px}
+.psr .p{background:#fdf0f0}.psr .s{background:#f1f3f8}.psr .r{background:#eef7f0}
+.psr b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.psr .p b{color:var(--bad)}.psr .s b{color:#3b4a77}.psr .r b{color:var(--ok)}
+.goto{margin-top:10px;font-size:14px;font-weight:700}
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.phase{background:#fff;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:12px;padding:16px}
+.phase .w{font-size:13px;color:var(--mut);font-weight:700}
+.phase h3{margin:4px 0 6px}
+.phase ul{margin:0;padding-left:18px;font-size:15px}
+table.t{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+table.t th,table.t td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.t th{background:#f1f1f4}
+table.t tr:last-child td{border-bottom:0}
+
+/* ---------- FICHA (estilo de su web) ---------- */
+#t-ficha{background:var(--dk);color:#eee}
+.demo-ribbon{background:var(--red);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:7px 12px}
+.agp-nav{background:#000;border-bottom:1px solid var(--dkline)}
+.agp-nav-in{max-width:1280px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:28px}
+.agp-nav img{height:26px}
+.agp-nav nav{display:flex;gap:24px;font-weight:700;font-size:14px;color:#ddd}
+.agp-nav .wa{margin-left:auto;background:#1faa53;color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700}
+.fi{max-width:1280px;margin:0 auto;padding:22px 22px 70px}
+.crumbs{font-size:13px;color:var(--dkmut);margin-bottom:12px}
+.fi-top{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:24px}
+.gal-main{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.gal-main img{width:100%;height:100%;object-fit:cover}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:22px}
+.gal-nav.l{left:12px}.gal-nav.r{right:12px}
+.gal-count{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.6);border-radius:99px;padding:3px 10px;font-size:13px}
+.gal-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.gal-thumbs img{width:92px;height:69px;object-fit:cover;border-radius:8px;opacity:.55;cursor:pointer;flex:none;border:2px solid transparent}
+.gal-thumbs img.on{opacity:1;border-color:var(--red)}
+.buy{background:var(--dk2);border:1px solid var(--dkline);border-radius:16px;padding:22px;position:sticky;top:76px;align-self:start}
+.buy h1{font:700 34px/1.05 var(--cond);margin:0;color:#fff;letter-spacing:.01em}
+.buy .sub{color:var(--dkmut);margin:6px 0 14px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.specs div{background:var(--dk3);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--dkmut)}
+.specs b{display:block;color:#fff;font-size:15px}
+.price{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--dkline);padding-top:14px}
+.price b{font:700 38px/1 var(--cond);color:#fff}
+.price span{font-size:13px;color:var(--dkmut);text-align:right}
+.ok-row{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px}
+.ok-row span{font-size:12px;background:#1d2a20;color:#8fdc9f;border-radius:99px;padding:3px 9px}
+.buy .btn{width:100%;justify-content:center;margin-top:8px}
+.btn-wa{background:#1faa53;color:#fff}
+.btn-out{background:transparent;color:#fff;border:1px solid #444}
+.xp-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:44px 0 14px;flex-wrap:wrap}
+.xp-title h2{font:700 30px/1.1 var(--cond);margin:0;color:#fff}
+.xp-title p{margin:4px 0 0;color:var(--dkmut)}
+.new{display:inline-block;background:var(--red);color:#fff;font:700 11px/1 system-ui;letter-spacing:.08em;border-radius:5px;padding:4px 7px;vertical-align:middle;margin-left:8px}
+.seg{display:inline-flex;background:var(--dk3);border-radius:10px;padding:4px}
+.seg button{background:none;border:0;color:#bbb;padding:8px 14px;border-radius:8px;font-weight:700;font-size:14px}
+.seg button.on{background:#fff;color:#111}
+.panel{background:var(--dk2);border:1px solid var(--dkline);border-radius:16px;overflow:hidden}
+
+/* recorrido por puntos */
+.tour{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr)}
+.tour-img{position:relative}
+.tour-img>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hs{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:rgba(200,36,43,.9);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(200,36,43,.7);animation:pulse 2s infinite}
+.hs.on{background:#fff;color:var(--red);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,36,43,.7)}70%{box-shadow:0 0 0 14px rgba(200,36,43,0)}100%{box-shadow:0 0 0 0 rgba(200,36,43,0)}}
+.tour-side{padding:20px;display:flex;flex-direction:column;gap:10px}
+.tour-side img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
+.tour-side h3{color:#fff;font:700 22px/1.15 var(--cond);margin:4px 0 0}
+.tour-side p{margin:0;color:#c9c9d1;font-size:15px}
+.tour-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tour-list button{background:var(--dk3);border:1px solid var(--dkline);color:#ddd;border-radius:99px;padding:5px 11px;font-size:13px}
+.tour-list button.on{border-color:var(--red);color:#fff}
+
+/* 360 */
+.pano-wrap{position:relative;height:min(68vh,620px);background:#000;touch-action:none;cursor:grab}
+.pano-wrap:active{cursor:grabbing}
+.pano-wrap canvas{width:100%;height:100%;display:block}
+.pano-ui{position:absolute;inset:auto 12px 12px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none}
+.pano-ui>*{pointer-events:auto}
+.pbtn{background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700}
+.pano-tag{margin-left:auto;background:rgba(0,0,0,.7);color:#ffd27a;border-radius:8px;padding:6px 10px;font-size:12px;max-width:440px;pointer-events:none}
+.pano-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.6);color:#fff;border-radius:12px;padding:12px 18px;font-weight:700;pointer-events:none;transition:opacity .4s}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#ccc;font-weight:700;background:#000}
+
+/* motor */
+.engine{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:0}
+.gauge-box{background:radial-gradient(circle at 50% 45%,#1c1c22,#0a0a0c 70%);padding:26px;display:grid;place-items:center;border-right:1px solid var(--dkline)}
+.gauge-box svg{width:100%;max-width:360px;height:auto}
+.eng-side{padding:24px;display:flex;flex-direction:column;gap:14px}
+.eng-side h3{color:#fff;font:700 24px/1.1 var(--cond);margin:0}
+.eng-side p{margin:0;color:#c9c9d1}
+.eng-btns{display:flex;flex-wrap:wrap;gap:10px}
+.start{width:118px;height:118px;border-radius:50%;border:3px solid #444;background:radial-gradient(circle at 50% 40%,#3a3a42,#16161a);color:#fff;font:800 13px/1.2 system-ui;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 0 6px #121216,0 8px 24px rgba(0,0,0,.6)}
+.start.run{border-color:var(--red);box-shadow:0 0 0 6px #121216,0 0 26px rgba(200,36,43,.55)}
+.start small{display:block;font-weight:600;color:#aaa;letter-spacing:0;text-transform:none;margin-top:3px}
+.pedal{flex:1;min-width:200px;height:118px;border-radius:16px;border:2px solid #444;background:repeating-linear-gradient(0deg,#1d1d22 0 10px,#25252b 10px 12px);color:#fff;font-weight:800;font-size:15px;user-select:none;-webkit-user-select:none;touch-action:none}
+.pedal:disabled{opacity:.35;cursor:not-allowed}
+.pedal.press{border-color:var(--red);transform:translateY(2px) scale(.99);background:repeating-linear-gradient(0deg,#3a1517 0 10px,#4a1a1d 10px 12px)}
+.pedal small{display:block;color:#aaa;font-weight:600;margin-top:4px}
+.eng-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:var(--dk3);border:1px solid var(--dkline);color:#ddd;border-radius:99px;padding:7px 13px;font-size:13px;font-weight:700}
+.chip.on{background:#fff;color:#111}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.eng-status{font-size:14px;color:var(--dkmut)}
+.credit{font-size:12px;color:#7d7d88}
+
+/* reserva */
+.book{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr)}
+.book-l{padding:22px;border-right:1px solid var(--dkline)}
+.book-r{padding:22px}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.day{flex:none;width:74px;border-radius:12px;border:1px solid var(--dkline);background:var(--dk3);color:#ddd;padding:8px 4px;text-align:center}
+.day b{display:block;font:700 24px/1.1 var(--cond);color:#fff}
+.day small{font-size:12px;text-transform:capitalize}
+.day.on{background:#fff;color:#111;border-color:#fff}.day.on b{color:#111}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:14px}
+.slot{border-radius:10px;border:1px solid var(--dkline);background:transparent;color:#fff;padding:10px 0;font-weight:700}
+.slot:disabled{color:#555;text-decoration:line-through;cursor:not-allowed}
+.slot.on{background:var(--red);border-color:var(--red)}
+.lbl{display:block;font-size:13px;color:var(--dkmut);margin:12px 0 5px}
+.inp{width:100%;background:var(--dk3);border:1px solid var(--dkline);border-radius:10px;color:#fff;padding:11px 12px;font:inherit}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:#ccc;margin-top:8px}
+.promise{background:#151b16;border:1px solid #24402b;border-radius:12px;padding:12px 14px;font-size:14px;color:#bfe6c8;margin-top:14px}
+.confirm{text-align:left}
+.confirm .big-ok{width:56px;height:56px;border-radius:50%;background:#1faa53;display:grid;place-items:center;font-size:30px;color:#fff;margin-bottom:10px}
+.wa-msg{background:#0b3d2c;border-radius:12px 12px 12px 2px;padding:12px 14px;color:#e8fff1;font-size:14px;margin:12px 0;max-width:420px}
+.wa-msg small{display:block;text-align:right;color:#8fc9ab;font-size:11px;margin-top:4px}
+
+/* ---------- TRASTIENDA ---------- */
+#t-trastienda{background:#eef0f3}
+.bo{max-width:1280px;margin:0 auto;padding:22px 20px 80px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}
+.bo-side{background:#14161b;color:#cfd3dc;border-radius:16px;padding:16px 10px;align-self:start;position:sticky;top:76px}
+.bo-side .who{display:flex;gap:10px;align-items:center;padding:4px 8px 14px;border-bottom:1px solid #262a33;margin-bottom:8px}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px;flex:none}
+.bo-side button{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;color:#cfd3dc;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;text-align:left}
+.bo-side button.on{background:#252a35;color:#fff}
+.badge{background:var(--red);color:#fff;border-radius:99px;font-size:11px;font-weight:800;padding:1px 7px}
+.bo-main h2{font:700 26px/1.2 var(--cond);margin:0 0 4px}
+.bo-main .hint{color:var(--mut);margin:0 0 16px;font-size:15px}
+.bo-view{display:none}.bo-view.on{display:block}
+.row-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-bottom:8px}
+.row-card.new{outline:2px solid var(--red);animation:flash 1.2s 2}
+@keyframes flash{50%{outline-color:transparent}}
+.src{font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;white-space:nowrap}
+.s-wa{background:#e3f6ea;color:#137a3a}.s-cn{background:#fff0e0;color:#b25b00}.s-web{background:#e8eefc;color:#2b4bb3}.s-ig{background:#fde8f3;color:#b3206e}.s-tel{background:#eee;color:#444}
+.lead-txt b{display:block}
+.lead-txt span{font-size:14px;color:var(--mut)}
+.lead-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.timer{font-weight:800;font-size:13px;border-radius:8px;padding:4px 8px;white-space:nowrap}
+.sm{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700}
+.sm.pri{background:#1faa53;border-color:#1faa53;color:#fff}
+select.sm{padding:5px 6px}
+.cal{display:grid;grid-template-columns:62px repeat(6,minmax(120px,1fr));background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto}
+.cal>div{border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-height:56px;padding:5px;font-size:13px}
+.cal .h{background:#f4f5f7;font-weight:700;text-align:center;min-height:auto;padding:8px 4px;text-transform:capitalize}
+.cal .hr{color:var(--mut);font-weight:700;text-align:right;padding-right:8px}
+.cal .closed{background:repeating-linear-gradient(45deg,#fafafa 0 6px,#f1f1f3 6px 12px)}
+.appt{border-radius:8px;padding:5px 7px;cursor:pointer;line-height:1.3;border-left:4px solid var(--ok);background:#eef8f1}
+.appt.pend{border-left-color:var(--warn);background:#fff6e6}
+.appt.alert{border-left-color:var(--bad);background:#fdeeee}
+.appt.newc{outline:2px solid var(--red)}
+.appt b{display:block;font-size:12.5px}
+.appt span{font-size:11.5px;color:#555}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:80;box-shadow:-10px 0 30px rgba(0,0,0,.2);transform:translateX(105%);transition:transform .25s,visibility .25s;padding:22px;overflow:auto;visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer h3{font:700 24px/1.2 var(--cond);margin:0 0 4px}
+.drawer .x{position:absolute;right:14px;top:12px;border:0;background:#eee;border-radius:50%;width:34px;height:34px;font-size:18px}
+.checks label{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.checks input{width:18px;height:18px;accent-color:var(--ok)}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px;overflow-x:auto}
+.kcol{background:#e4e7ec;border-radius:12px;padding:10px}
+.kcol h4{margin:2px 4px 10px;font-size:14px;display:flex;justify-content:space-between}
+.kcard{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.kcard b{display:block}
+.kcard .m{color:var(--mut);font-size:13px}
+.kcard .f{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:6px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tm{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.tm .hd{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.tm .st{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tm .st div{background:#f5f6f8;border-radius:10px;padding:8px 10px;font-size:12px;color:var(--mut)}
+.tm .st b{display:block;font-size:18px;color:var(--ink)}
+.prog{height:8px;background:#eceef2;border-radius:99px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--red)}
+.tasks label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:6px;font-size:15px}
+.tasks input{margin-top:4px;width:17px;height:17px;accent-color:var(--ok)}
+.tasks label.done span{text-decoration:line-through;color:var(--mut)}
+.rv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.rv .stars{color:#e0a100;letter-spacing:2px}
+.rv .bad-reply{background:#fdeeee;border-radius:10px;padding:10px 12px;font-size:14px}
+.rv .good-reply{background:#e9f6ee;border-radius:10px;padding:10px 12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#111;color:#fff;border-radius:12px;padding:12px 18px;font-weight:600;z-index:90;transition:transform .3s,opacity .3s;max-width:90vw;opacity:0;visibility:hidden}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:85;display:none;place-items:center;padding:16px}
+.modal-bg.on{display:grid}
+.modal{background:#fff;border-radius:16px;padding:20px;width:min(480px,100%)}
+.modal textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+footer.cred{max-width:1080px;margin:0 auto;padding:0 22px 40px;font-size:12px;color:var(--mut)}
+
+@media (max-width:900px){
+  .fi-top,.tour,.engine,.book{grid-template-columns:minmax(0,1fr)}
+  .buy{position:static}
+  .gauge-box,.book-l{border-right:0;border-bottom:1px solid var(--dkline)}
+  .agp-nav nav{display:none}
+  .bo{grid-template-columns:minmax(0,1fr)}
+  .bo-side{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}
+  .bo-side .who{display:none}
+  .bo-side button{white-space:nowrap;width:auto}
+  .specs{grid-template-columns:repeat(2,1fr)}
+  h1.big{font-size:32px}
+  .brand span{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><img src="assets/logo-agp-blanco.png" alt="Auto Gallery Premium"><span>Propuesta de mejora · diciembre 2026</span></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn on" data-tab="hoy"><small>1</small>Lo que tenéis hoy</button>
+      <button class="tab-btn" data-tab="plan"><small>2</small>Qué vamos a mejorar</button>
+      <button class="tab-btn" data-tab="ficha"><small>3</small>Así quedará: la ficha del coche</button>
+      <button class="tab-btn" data-tab="trastienda"><small>4</small>Así quedará: la trastienda</button>
+    </nav>
+  </div>
+</header>
+
+<!-- =============================== 1. HOY =============================== -->
+<section class="tab on" id="t-hoy">
+<div class="page">
+  <div class="kicker">Análisis · 21 de diciembre de 2026</div>
+  <h1 class="big">Un negocio que vende mucho y al que se le escapan clientes después del primer «hola»</h1>
+  <p class="lead">Hemos revisado vuestra web, Google, coches.net, AutoScout24, las redes y el registro mercantil. Lo que hay es bueno: stock premium, volumen real y una web moderna. Lo que falla no es que no os encuentren, sino lo que pasa <strong>después</strong> del primer contacto.</p>
+
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card kpi"><b>6–15 M€</b><span>tramo de facturación, con ventas al alza</span></div>
+    <div class="card kpi"><b>~300</b><span>coches en stock en los portales</span></div>
+    <div class="card kpi good"><b>4,4 ★</b><span>en Google, con unas 787 reseñas</span></div>
+    <div class="card kpi bad"><b>3,8 ★</b><span>en coches.net en los últimos 12 meses (4,1 de media histórica)</span></div>
+    <div class="card kpi"><b>12.100</b><span>seguidores en TikTok y 194.600 «me gusta»</span></div>
+    <div class="card kpi"><b>9.881</b><span>seguidores en Instagram</span></div>
+    <div class="card kpi bad"><b>207</b><span>suscriptores en YouTube, sin vídeos desde hace unos 4 años</span></div>
+    <div class="card kpi bad"><b>0</b><span>píxel de Meta: no podéis volver a mostrar anuncios a quien visita la web</span></div>
+  </div>
+
+  <h2 class="sec">Lo que ya hacéis bien</h2>
+  <div class="card"><ul class="lst-ok">
+    <li>Un stock que llama la atención (Porsche, AMG, BMW M, RS, Urus…) y un catálogo de 344 fichas siempre al día.</li>
+    <li>Una web oscura y premium, con WhatsApp siempre a mano, comparador, calculadora y el botón para cambiar el color con IA.</li>
+    <li>Entrega a domicilio en toda la península: los clientes de otras comunidades lo valoran mucho en sus reseñas.</li>
+    <li>TikTok con alcance real: más de 800 «me gusta» de media por vídeo.</li>
+    <li>Trato personal: en las reseñas buenas los clientes nombran a los comerciales y repiten compra.</li>
+  </ul></div>
+
+  <h2 class="sec">Dónde se pierden ventas</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Las reseñas de coches.net están bajando</h3>
+      <div class="bars" style="margin:10px 0 12px">
+        <span>5 ★</span><div class="bar" style="width:100%"></div><span>84</span>
+        <span>4 ★</span><div class="bar" style="width:23%"></div><span>19</span>
+        <span>3 ★</span><div class="bar" style="width:11%"></div><span>9</span>
+        <span>2 ★</span><div class="bar" style="width:6%"></div><span>5</span>
+        <span>1 ★</span><div class="bar" style="width:24%"></div><span>20</span>
+      </div>
+      <p class="note">137 valoraciones de compradores. Llegan menos cada año (61 en 2024, 36 en 2025 y 20 en 2026) y la media del último año baja a 3,8.</p>
+    </div>
+    <div class="card">
+      <h3>Las quejas se repiten (y tienen arreglo)</h3>
+      <ul class="lst-ko">
+        <li><b>No hay seguimiento:</b> «Me pidió datos y luego pasó de contestar».</li>
+        <li><b>Tasaciones que no llegan:</b> «Sigo esperando que me tasen mi vehículo».</li>
+        <li><b>Viajes en balde:</b> «Llego y el coche no está. Hice 400 km».</li>
+        <li><b>El coche no estaba listo:</b> «No era como lo describieron».</li>
+        <li><b>Poca información para el importe:</b> «La atención no está a la altura de una operación de este importe».</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3>Las respuestas públicas también cuentan</h3>
+    <p>Quien va a gastarse 50.000 € lee las reseñas malas y, sobre todo, cómo responde el concesionario. Algunas respuestas actuales juegan en contra:</p>
+    <div class="quote">«Por supuesto que los tasamos por debajo del precio de mercado.»<small>Respuesta a una queja por una tasación baja</small></div>
+    <div class="quote">«…A no ser que me hayas hecho una oferta ridícula por un coche.»<small>Respuesta a «No respondió»</small></div>
+  </div>
+
+  <h2 class="sec">Detalles que restan confianza</h2>
+  <table class="t">
+    <tr><th>Qué</th><th>Dónde</th><th style="width:90px">Prioridad</th></tr>
+    <tr><td>«Más de 25 años» en la web, «más de 20» en AutoScout24 y «desde 2015» en «Nosotros»</td><td>Web y portales</td><td><span class="pill p-amb">Media</span></td></tr>
+    <tr><td>AutoScout24 sigue mostrando la nave anterior (C/ Artes Gráficas 1)</td><td>AutoScout24 (Alemania, Austria, Bélgica y Países Bajos)</td><td><span class="pill p-red">Alta</span></td></tr>
+    <tr><td>La garantía es de 1 año en las fichas y de «hasta 3 años» en otra página</td><td>Web</td><td><span class="pill p-amb">Media</span></td></tr>
+    <tr><td>Dos teléfonos distintos y dos páginas de Facebook</td><td>Web y redes</td><td><span class="pill p-gry">Baja</span></td></tr>
+    <tr><td>La descripción que muestra Google habla de «empeñar tu coche»</td><td>Google</td><td><span class="pill p-amb">Media</span></td></tr>
+    <tr><td>Textos sobre préstamos con el coche como garantía, «inversores» y pagos en criptomonedas: conviene revisarlos con vuestro asesor</td><td>Web</td><td><span class="pill p-red">Alta</span></td></tr>
+  </table>
+
+  <div class="cta-row">
+    <button class="btn btn-red" data-goto="plan">Ver qué vamos a mejorar →</button>
+  </div>
+</div>
+</section>
+
+<!-- =============================== 2. PLAN =============================== -->
+<section class="tab" id="t-plan">
+<div class="page">
+  <div class="kicker">Plan de mejora</div>
+  <h1 class="big">Cinco frentes, un objetivo: que ningún interesado se quede sin respuesta</h1>
+  <p class="lead">Cada mejora parte de un problema real que hemos visto en vuestras reseñas y en vuestra web. En las pestañas 3 y 4 podéis probar cómo quedaría.</p>
+
+  <div class="axis"><div class="n">1</div><div>
+    <h3>Fichas de coche que venden solas</h3>
+    <p>La mayoría de vuestros clientes compra sin venir, o viene desde lejos. La ficha tiene que enseñar el coche como si estuvieran dentro.</p>
+    <div class="psr">
+      <div class="p"><b>Hoy</b>Fotos buenas, pero el cliente no puede ver el interior a su aire ni oír el motor. Pide vídeos por WhatsApp y espera.</div>
+      <div class="s"><b>Mejora</b><strong>Interior en 360°</strong> y recorrido por puntos, <strong>sonido real del motor</strong> interactivo (arrancar, acelerar, oírlo desde dentro o desde fuera) y <strong>reserva de cita</strong> en la propia ficha.</div>
+      <div class="r"><b>Resultado</b>Menos preguntas repetidas, más compras a distancia con confianza y visitas que llegan decididas.</div>
+    </div>
+    <button class="btn btn-dark goto" data-goto="ficha">Probar la ficha del Porsche Macan S →</button>
+  </div></div>
+
+  <div class="axis"><div class="n">2</div><div>
+    <h3>Captación de clientes</h3>
+    <div class="psr">
+      <div class="p"><b>Hoy</b>Pagáis anuncios en Google pero no medís lo que pasa en Instagram y Facebook. YouTube está parado y hay datos distintos en cada portal.</div>
+      <div class="s"><b>Mejora</b>
+        <ul style="margin:4px 0 0;padding-left:16px">
+          <li>Píxel de Meta y anuncios de recuerdo: quien vio el Macan lo vuelve a ver en Instagram.</li>
+          <li>Página «Tasamos tu coche en 24 h», con fotos y respuesta garantizada.</li>
+          <li>Aviso de nuevas unidades por marca a quien lo pida.</li>
+          <li>Los vídeos de TikTok, también en Reels y en YouTube Shorts.</li>
+          <li>Ficha de Google cuidada, con publicaciones semanales.</li>
+          <li>Los mismos datos en todos los portales.</li>
+        </ul>
+      </div>
+      <div class="r"><b>Resultado</b>Más contactos por cada euro de publicidad, y que cada contacto llegue ya a la bandeja del equipo, no a un móvil personal.</div>
+    </div>
+  </div></div>
+
+  <div class="axis"><div class="n">3</div><div>
+    <h3>Citas sin sorpresas</h3>
+    <div class="psr">
+      <div class="p"><b>Hoy</b>Las citas se cierran por llamada o WhatsApp. A veces el coche no está o no está preparado, y el cliente ya ha hecho el viaje.</div>
+      <div class="s"><b>Mejora</b>Cita online con huecos reales, confirmación y recordatorio automáticos, <strong>comprobación de que el coche está listo 24 h antes</strong> y aviso inmediato si se vende.</div>
+      <div class="r"><b>Resultado</b>Cero viajes en balde, menos ausencias y una primera impresión que encaja con un concesionario premium.</div>
+    </div>
+    <button class="btn btn-dark goto" data-goto="ficha" data-scroll="reserva">Probar la reserva de cita →</button>
+  </div></div>
+
+  <div class="axis"><div class="n">4</div><div>
+    <h3>El equipo, coordinado: la trastienda</h3>
+    <div class="psr">
+      <div class="p"><b>Hoy</b>Los contactos llegan por cinco sitios (WhatsApp, coches.net, web, Instagram y teléfono) y cada uno lo lleva como puede. Nadie ve qué se queda sin contestar.</div>
+      <div class="s"><b>Mejora</b>
+        <ul style="margin:4px 0 0;padding-left:16px">
+          <li>Una sola bandeja, con reparto por turnos y un semáforo de 30 minutos.</li>
+          <li>Plantillas de respuesta.</li>
+          <li>Agenda con la lista de preparación de cada coche.</li>
+          <li>Tasaciones con plazo de 24 h.</li>
+          <li>Tareas del día y un panel para el gerente.</li>
+        </ul>
+      </div>
+      <div class="r"><b>Resultado</b>Respuestas en minutos, nada se pierde y cada comercial sabe qué tiene que hacer hoy.</div>
+    </div>
+    <button class="btn btn-dark goto" data-goto="trastienda">Ver la trastienda →</button>
+  </div></div>
+
+  <div class="axis"><div class="n">5</div><div>
+    <h3>Reputación</h3>
+    <div class="psr">
+      <div class="p"><b>Hoy</b>Llegan menos reseñas cada año y algunas respuestas a las malas son a la defensiva.</div>
+      <div class="s"><b>Mejora</b>Petición de reseña automática tras cada entrega, guía de respuestas para las malas y aviso cuando entra una reseña nueva.</div>
+      <div class="r"><b>Resultado</b>Recuperar la media de coches.net y convertir las quejas en una muestra de seriedad.</div>
+    </div>
+  </div></div>
+
+  <h2 class="sec">Por fases</h2>
+  <div class="phases">
+    <div class="phase"><div class="w">Semanas 1–2</div><h3>Orden y medición</h3><ul><li>Mismos datos en la web, los portales y Google</li><li>Píxel de Meta y conversiones</li><li>Una sola página de Facebook</li><li>Guía de respuestas a reseñas</li></ul></div>
+    <div class="phase"><div class="w">Semanas 3–6</div><h3>Trastienda y citas</h3><ul><li>Bandeja única y reparto</li><li>Agenda con confirmación y recordatorio</li><li>Tasaciones en 24 h</li><li>Formación del equipo (2 sesiones)</li></ul></div>
+    <div class="phase"><div class="w">Semanas 6–10</div><h3>Fichas nuevas</h3><ul><li>Interior 360° y recorrido por puntos</li><li>Sonido del motor de cada coche</li><li>Reserva en la ficha</li><li>Primeros 30 coches del stock</li></ul></div>
+    <div class="phase"><div class="w">Siempre</div><h3>Captación y reseñas</h3><ul><li>Anuncios de recuerdo</li><li>Aviso de nuevas unidades</li><li>Peticiones de reseña</li><li>Informe mensual</li></ul></div>
+  </div>
+
+  <h2 class="sec">Cómo sabremos que funciona</h2>
+  <table class="t">
+    <tr><th>Indicador</th><th>Hoy</th><th>Objetivo a 6 meses</th></tr>
+    <tr><td>Contactos respondidos en menos de 30 min (horario comercial)</td><td>No se mide</td><td>9 de cada 10</td></tr>
+    <tr><td>Tasaciones respondidas en menos de 24 h</td><td>No se mide</td><td>Todas, aunque la respuesta sea «no nos encaja»</td></tr>
+    <tr><td>Media de coches.net (últimos 12 meses)</td><td>3,8 ★</td><td>4,5 ★ o más</td></tr>
+    <tr><td>Citas con el coche no disponible o sin preparar</td><td>Aparecen en las reseñas</td><td>Ninguna</td></tr>
+    <tr><td>Reseñas nuevas al mes</td><td>Menos de 2 en coches.net</td><td>Una por cada entrega</td></tr>
+  </table>
+
+  <h2 class="sec">Qué necesitamos de vosotros</h2>
+  <div class="grid g3">
+    <div class="card"><h3>Una persona de contacto</h3><p>Que decida rápido y nos abra las puertas: web, portales, Google y Meta.</p></div>
+    <div class="card"><h3>10 minutos por coche</h3><p>Para la foto 360° del interior y grabar el motor (arranque y dos acelerones). Os enseñamos a hacerlo con una cámara 360° de consumo.</p></div>
+    <div class="card"><h3>Dos sesiones con el equipo</h3><p>Para estrenar la trastienda y acordar los tiempos de respuesta y las plantillas.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- =============================== 3. FICHA =============================== -->
+<section class="tab" id="t-ficha">
+  <div class="demo-ribbon">Maqueta funcional · Así quedaría la ficha de cada coche en vuestra web · Coche de ejemplo de vuestro stock</div>
+  <div class="agp-nav"><div class="agp-nav-in">
+    <img src="assets/logo-agp-blanco.png" alt="Auto Gallery Premium">
+    <nav><span>Catálogo</span><span>Vender mi coche</span><span>Financiación</span><span>Nosotros</span><span>Contacto</span></nav>
+    <span class="wa">WhatsApp</span>
+  </div></div>
+
+  <div class="fi">
+    <div class="crumbs">Inicio › Stock › Porsche › Macan</div>
+    <div class="fi-top">
+      <div>
+        <div class="gal-main">
+          <img id="galImg" src="assets/fotos/macan-04.jpg" alt="Porsche Macan S">
+          <button class="gal-nav l" id="galPrev" aria-label="Anterior">‹</button>
+          <button class="gal-nav r" id="galNext" aria-label="Siguiente">›</button>
+          <div class="gal-count" id="galCount">1 / 9</div>
+        </div>
+        <div class="gal-thumbs" id="galThumbs"></div>
+      </div>
+      <aside class="buy">
+        <h1>Porsche Macan S</h1>
+        <div class="sub">3.0 V6 Biturbo · PDK · Sport Chrono</div>
+        <div class="specs">
+          <div><b>2019</b>Año</div><div><b>92.900</b>km</div><div><b>354 CV</b>Potencia</div><div><b>Gasolina</b>Combustible</div>
+        </div>
+        <div class="ok-row"><span>✓ Revisión 4/2026</span><span>✓ 1 año de garantía</span><span>✓ Entrega transferido</span><span>✓ IVA deducible</span></div>
+        <div class="price"><b>48.900 €</b><span>Precio al contado<br>Financiación a medida</span></div>
+        <button class="btn btn-red" data-scroll="reserva">Reservar visita para verlo</button>
+        <button class="btn btn-out" data-scroll="motor">🔊 Escuchar el motor</button>
+        <button class="btn btn-out" data-scroll="interior">Ver el interior en 360°</button>
+        <button class="btn btn-wa">WhatsApp · respuesta en menos de 30 min</button>
+      </aside>
+    </div>
+
+    <!-- interior -->
+    <div class="xp-title" id="interior">
+      <div><h2>Entra en el coche <span class="new">NUEVO</span></h2><p>Toca los puntos para ver cada zona o mira a tu alrededor como si estuvieras sentado dentro.</p></div>
+      <div class="seg" id="intSeg"><button class="on" data-v="tour">Recorrido por puntos</button><button data-v="pano">Vista 360°</button></div>
+    </div>
+    <div class="panel" id="intTour">
+      <div class="tour">
+        <div class="tour-img" id="tourImg"><img src="assets/fotos/macan-20.jpg" alt="Puesto de conducción del Porsche Macan S"></div>
+        <div class="tour-side">
+          <img id="tourPic" src="assets/fotos/macan-14.jpg" alt="">
+          <h3 id="tourTitle"></h3>
+          <p id="tourText"></p>
+          <div class="tour-list" id="tourList"></div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="intPano" style="display:none">
+      <div class="pano-wrap" id="panoWrap">
+        <canvas id="panoCanvas"></canvas>
+        <div class="loading" id="panoLoading">Cargando la vista 360°…</div>
+        <div class="pano-hint" id="panoHint" style="opacity:0">Arrastra para mirar alrededor · rueda o pellizca para acercar</div>
+        <div class="pano-ui">
+          <button class="pbtn" id="panoAuto">⏸ Giro automático</button>
+          <button class="pbtn" id="panoFront">Mirar al frente</button>
+          <button class="pbtn" id="panoFs">⛶ Pantalla completa</button>
+          <div class="pano-tag">Interior de muestra (otro coche, foto 360° de uso libre). Con vuestra cámara 360°, cada coche tendrá aquí su propio interior.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- motor -->
+    <div class="xp-title" id="motor">
+      <div><h2>Escucha el motor <span class="new">NUEVO</span></h2><p>El V6 biturbo de 354 CV: arráncalo, pisa el acelerador y elige si lo oyes desde fuera o desde dentro.</p></div>
+    </div>
+    <div class="panel">
+      <div class="engine">
+        <div class="gauge-box"><svg id="gauge" viewBox="0 0 300 300" aria-label="Cuentarrevoluciones"></svg></div>
+        <div class="eng-side">
+          <h3>Porsche Macan S · 3.0 V6 Biturbo</h3>
+          <p>Sonido real de un Macan S grabado con el coche en marcha. Pulsa arrancar y después <b>mantén pulsado el pedal</b> (o la barra espaciadora).</p>
+          <div class="eng-btns">
+            <button class="start" id="engStart">Arrancar<small>Start / Stop</small></button>
+            <button class="pedal" id="engPedal" disabled>Mantén pulsado para acelerar<small>o la barra espaciadora</small></button>
+          </div>
+          <div class="eng-row">
+            <span class="eng-status">Oírlo:</span>
+            <button class="chip on" data-view="fuera">Desde fuera</button>
+            <button class="chip" data-view="dentro">Desde dentro</button>
+          </div>
+          <div class="eng-row">
+            <button class="chip" id="engBlip" disabled>⚡ Acelerón real grabado</button>
+            <button class="chip" id="engOrig">▶ Grabación original completa (19 s)</button>
+          </div>
+          <div class="eng-status" id="engStatus">Motor apagado. Sube el volumen 🔊</div>
+          <div class="credit">Sonido: «Porsche Macan S 3.0 V6 Biturbo Exhaust Sound», de Erwin Lindsen (YouTube), con licencia CC BY 3.0, vía Wikimedia Commons. El acelerador alarga la grabación real de ralentí. En el proyecto se grabaría cada coche.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- reserva -->
+    <div class="xp-title" id="reserva">
+      <div><h2>Reserva tu visita para ver este coche <span class="new">NUEVO</span></h2><p>Elige día y hora. Te confirmamos por WhatsApp y el día antes comprobamos que el coche te espera preparado.</p></div>
+    </div>
+    <div class="panel">
+      <div class="book" id="bookBox">
+        <div class="book-l">
+          <span class="lbl" style="margin-top:0">Día</span>
+          <div class="days" id="bkDays"></div>
+          <span class="lbl">Hora</span>
+          <div class="slots" id="bkSlots"></div>
+        </div>
+        <div class="book-r">
+          <form id="bkForm" autocomplete="off">
+            <label class="lbl" for="bkName" style="margin-top:0">Nombre</label>
+            <input class="inp" id="bkName" required placeholder="Tu nombre">
+            <label class="lbl" for="bkTel">Teléfono (WhatsApp)</label>
+            <input class="inp" id="bkTel" required inputmode="tel" placeholder="600 000 000">
+            <label class="chk"><input type="checkbox" id="bkTest"> Quiero hacer una prueba dinámica</label>
+            <label class="chk"><input type="checkbox" id="bkTrade"> Llevaré mi coche para tasarlo</label>
+            <button class="btn btn-red" style="width:100%;justify-content:center;margin-top:14px" id="bkBtn">Elige día y hora</button>
+            <div class="promise">✓ Te confirmamos al momento por WhatsApp<br>✓ Recordatorio 24 h antes<br>✓ Si el coche se vende o no está listo, te avisamos antes de que salgas de casa</div>
+          </form>
+          <div class="confirm" id="bkOk" style="display:none"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== 4. TRASTIENDA =============================== -->
+<section class="tab" id="t-trastienda">
+  <div class="demo-ribbon">Maqueta funcional · Trastienda para el equipo · Los nombres y contactos son de ejemplo</div>
+  <div class="bo">
+    <aside class="bo-side" id="boSide">
+      <div class="who"><div class="avatar" style="background:#c8242b">G</div><div><b style="color:#fff">Gerencia</b><br><small>Auto Gallery Premium</small></div></div>
+      <button class="on" data-bo="resumen">Resumen del día</button>
+      <button data-bo="contactos">Contactos <span class="badge" id="bdgLeads">0</span></button>
+      <button data-bo="agenda">Agenda de citas <span class="badge" id="bdgCitas" style="background:#1d7a3e">0</span></button>
+      <button data-bo="tasaciones">Tasaciones</button>
+      <button data-bo="equipo">Equipo y tareas</button>
+      <button data-bo="resenas">Reseñas</button>
+      <button data-bo="reset" style="margin-top:10px;color:#8a90a0;font-size:12px">↺ Reiniciar la demo</button>
+    </aside>
+    <div class="bo-main">
+
+      <div class="bo-view on" id="bo-resumen">
+        <h2>Buenos días · <span id="todayTxt"></span></h2>
+        <p class="hint">Lo primero que ve el gerente cada mañana: qué está pendiente y quién lo lleva.</p>
+        <div class="grid g4" id="sumKpis"></div>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card"><h3>⚠ Necesita atención ahora</h3><div id="sumAlerts"></div></div>
+          <div class="card"><h3>Citas de hoy</h3><div id="sumToday"></div></div>
+        </div>
+      </div>
+
+      <div class="bo-view" id="bo-contactos">
+        <h2>Contactos</h2>
+        <p class="hint">WhatsApp, coches.net, web, Instagram y llamadas en una sola bandeja. El semáforo cuenta desde que entra el mensaje: <span class="pill p-grn">menos de 15 min</span> <span class="pill p-amb">15–30 min</span> <span class="pill p-red">más de 30 min</span></p>
+        <div id="leadList"></div>
+      </div>
+
+      <div class="bo-view" id="bo-agenda">
+        <h2>Agenda de citas</h2>
+        <p class="hint">Cada cita lleva su lista de preparación del coche. Si falta algo 24 h antes, se avisa al comercial; si el coche se vende, al cliente. <span class="pill p-grn">confirmada</span> <span class="pill p-amb">pendiente de confirmar</span> <span class="pill p-red">coche sin preparar</span></p>
+        <div class="cal" id="cal"></div>
+      </div>
+
+      <div class="bo-view" id="bo-tasaciones">
+        <h2>Tasaciones</h2>
+        <p class="hint">Cada tasación tiene un plazo de 24 h y siempre se responde, aunque sea «no nos encaja». Pulsa «Avanzar» para moverla.</p>
+        <div class="kan" id="kan"></div>
+      </div>
+
+      <div class="bo-view" id="bo-equipo">
+        <h2>Equipo y tareas</h2>
+        <p class="hint">Cada comercial ve sus números y sus tareas del día. Los contactos se reparten por turnos.</p>
+        <div class="team" id="team"></div>
+        <h3 style="margin:22px 0 10px">Tareas de hoy</h3>
+        <div class="tasks" id="tasks"></div>
+      </div>
+
+      <div class="bo-view" id="bo-resenas">
+        <h2>Reseñas</h2>
+        <p class="hint">Petición automática tras cada entrega y ayuda para responder las malas.</p>
+        <div class="grid g2">
+          <div class="rv">
+            <h3>Entregas recientes: pedir reseña</h3>
+            <div id="rvAsk"></div>
+          </div>
+          <div class="rv">
+            <h3>Cómo responder una mala reseña</h3>
+            <div class="stars">★☆☆☆☆</div>
+            <p style="margin:6px 0 10px">«Tasan tu vehículo muy por debajo del real. Me ofrecen 35.000 € por un coche que en el mercado está en torno a 48.000 €.» <span class="note">(reseña real de coches.net)</span></p>
+            <div class="bad-reply"><b>Antes:</b> «Sí, lógicamente… Por supuesto que los tasamos por debajo del precio de mercado.»</div>
+            <div class="good-reply" style="margin-top:8px"><b>Con la guía:</b> «Gracias por contarlo. Entendemos que la cifra te sorprendiera: nuestra oferta descuenta la preparación, la garantía de 12 meses que damos al siguiente comprador y los trámites, y te pagamos al momento. Si quieres, te enseñamos el desglose con el coche delante. Un saludo, el equipo de Auto Gallery Premium.»</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="drawer" id="drawer"><button class="x" id="drawerX" aria-label="Cerrar">×</button><div id="drawerBody"></div></div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<footer class="cred" id="credits" style="display:none"></footer>
+
+<script>
+/* ===================== utilidades ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),3200);}
+const fmtDay = new Intl.DateTimeFormat('es-ES',{weekday:'short',day:'numeric',month:'short'});
+const fmtLong = new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const wd = new Intl.DateTimeFormat('es-ES',{weekday:'short'});
+function dayKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+// festivos nacionales fijos (cerrado)
+const FESTIVOS=['01-01','01-06','05-01','08-15','10-12','11-01','12-06','12-08','12-25'];
+function openDays(n){const out=[];const d=new Date();d.setHours(0,0,0,0);while(out.length<n){const md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(d.getDay()!==0&&!FESTIVOS.includes(md))out.push(new Date(d));d.setDate(d.getDate()+1);}return out;}
+function slotsFor(d){return d.getDay()===6?['10:00','11:00','12:00','13:00']:['10:00','11:00','12:00','13:00','16:00','17:00','18:00','19:00'];}
+const STAFF = {Marta:'#3b5bdb',Javier:'#0b7285',Sergio:'#c8242b',Elena:'#7048e8'};
+function av(n){return `<div class="avatar" style="background:${STAFF[n]||'#555'}">${esc(n[0])}</div>`;}
+
+/* ===================== pestañas ===================== */
+function showTab(name, scrollId){
+  $$('.tab-btn').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
+  $$('section.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+name));
+  $('#credits').style.display = name==='ficha' ? 'block':'none';
+  if(location.hash!=='#'+name) history.replaceState(null,'','#'+name);
+  if(name==='ficha'){ loadMedia(); renderBooking(); }
+  if(name==='trastienda'){ renderBO(); }
+  if(scrollId){ setTimeout(()=>{const el=document.getElementById(scrollId); if(el) window.scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:'smooth'});},60); }
+  else window.scrollTo({top:0});
+}
+$$('.tab-btn').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-goto]'); if(g){showTab(g.dataset.goto,g.dataset.scroll);return;}
+  const s=e.target.closest('[data-scroll]'); if(s && !s.dataset.goto){const el=document.getElementById(s.dataset.scroll); if(el) window.scrollTo({top:el.getBoundingClientRect().top+scrollY-80,behavior:'smooth'});}
+});
+
+/* ===================== recursos pesados (sonido y 360) ===================== */
+let mediaPromise=null;
+function loadMedia(){
+  if(window.AGP_MEDIA) return Promise.resolve();
+  if(!mediaPromise) mediaPromise=new Promise((res,rej)=>{const s=document.createElement('script');s.src='assets/media.js';s.onload=res;s.onerror=()=>rej(new Error('No se pudo cargar assets/media.js'));document.head.appendChild(s);});
+  return mediaPromise;
+}
+
+/* ===================== galería ===================== */
+const GAL=['04','09','02','01','03','12','16','22','10'];
+let gi=0;
+function galShow(i){gi=(i+GAL.length)%GAL.length;$('#galImg').src=`assets/fotos/macan-${GAL[gi]}.jpg`;$('#galCount').textContent=`${gi+1} / ${GAL.length}`;$$('#galThumbs img').forEach((im,k)=>im.classList.toggle('on',k===gi));}
+$('#galThumbs').innerHTML=GAL.map((n,k)=>`<img src="assets/fotos/macan-${n}.jpg" alt="Foto ${k+1}" data-i="${k}">`).join('');
+$('#galThumbs').addEventListener('click',e=>{const im=e.target.closest('img');if(im)galShow(+im.dataset.i);});
+$('#galPrev').onclick=()=>galShow(gi-1);$('#galNext').onclick=()=>galShow(gi+1);
+galShow(0);
+
+/* ===================== recorrido interior por puntos ===================== */
+const TOUR=[
+  {n:1,x:36,y:31,pic:'14',t:'Cuadro de instrumentos',d:'Cuentarrevoluciones central, al estilo Porsche, con pantallas a los lados. Revisión hecha en 4/2026, con 106.000 km.'},
+  {n:2,x:57,y:25,pic:'11',t:'Paquete Sport Chrono',d:'El cronómetro sobre el salpicadero y el selector de modos de conducción (Normal, Sport y Sport Plus).'},
+  {n:3,x:64,y:37,pic:'05',t:'Pantalla con vista 360°',d:'Sistema multimedia con aparcamiento asistido delante y detrás, cámara trasera y vista de pájaro alrededor del coche.'},
+  {n:4,x:42,y:46,pic:'11',t:'Volante deportivo',d:'Volante con levas para el cambio PDK y mandos multifunción.'},
+  {n:5,x:70,y:52,pic:'19',t:'Cambio PDK y consola',d:'Cambio automático de doble embrague y consola con los mandos de la suspensión PASM y del escape.'},
+  {n:6,x:95,y:64,pic:'21',t:'Asientos delanteros',d:'Asientos deportivos calefactables, en piel y tela, con reglaje eléctrico.'},
+  {n:7,x:null,y:null,pic:'18',t:'Plazas traseras',d:'Tres plazas con buen espacio para las piernas. Interior en perfecto estado, según la revisión.'}
+];
+let tourI=0;
+function tourShow(i){
+  tourI=i;const p=TOUR[i];
+  $('#tourPic').src=`assets/fotos/macan-${p.pic}.jpg`;$('#tourTitle').textContent=p.t;$('#tourText').textContent=p.d;
+  $$('#tourImg .hs').forEach(h=>h.classList.toggle('on',+h.dataset.i===i));
+  $$('#tourList button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+}
+$('#tourImg').insertAdjacentHTML('beforeend',TOUR.map((p,i)=>p.x==null?'':`<button class="hs" style="left:${p.x}%;top:${p.y}%" data-i="${i}" aria-label="${esc(p.t)}">${p.n}</button>`).join(''));
+$('#tourList').innerHTML=TOUR.map((p,i)=>`<button data-i="${i}">${p.n}. ${esc(p.t)}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('#tourImg .hs, #tourList button');if(b)tourShow(+b.dataset.i);});
+tourShow(0);
+
+$$('#intSeg button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#intSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  const pano=b.dataset.v==='pano';
+  $('#intTour').style.display=pano?'none':'block';$('#intPano').style.display=pano?'block':'none';
+  if(pano) Pano.init();
+}));
+
+/* ===================== visor 360° (WebGL propio, sin librerías) ===================== */
+const Pano=(()=>{
+  let gl,prog,tex,canvas,ready=false,started=false;
+  let yaw=0.35,pitch=-0.12,fov=78*Math.PI/180,auto=true,lastT=0,u={};
+  const VS='attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.0,1.0);}';
+  const FS=`precision highp float;uniform sampler2D t;uniform float yaw,pitch,tf,asp;varying vec2 v;
+  void main(){vec3 d=normalize(vec3(v.x*tf*asp,v.y*tf,-1.0));
+  float cp=cos(pitch),sp=sin(pitch);d=vec3(d.x,d.y*cp-d.z*sp,d.y*sp+d.z*cp);
+  float cy=cos(yaw),sy=sin(yaw);d=vec3(d.x*cy-d.z*sy,d.y,d.x*sy+d.z*cy);
+  float uu=atan(d.x,-d.z)/6.2831853+0.5;float vv=acos(clamp(d.y,-1.0,1.0))/3.1415927;
+  gl_FragColor=texture2D(t,vec2(uu,vv));}`;
+  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+  async function init(){
+    if(started) return; started=true;
+    canvas=$('#panoCanvas');
+    gl=canvas.getContext('webgl',{antialias:false,preserveDrawingBuffer:false});
+    if(!gl){$('#panoLoading').textContent='Este navegador no puede mostrar la vista 360°.';return;}
+    try{
+      await loadMedia();
+      const img=new Image(); img.src=AGP_MEDIA.pano; await img.decode();
+      const max=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+      const coarse=matchMedia('(pointer:coarse)').matches;
+      const W=Math.min(img.naturalWidth, max, coarse?4096:8192);
+      let src=img;
+      if(W<img.naturalWidth){const c=document.createElement('canvas');c.width=W;c.height=W/2;c.getContext('2d').drawImage(img,0,0,W,W/2);src=c;}
+      prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);gl.useProgram(prog);
+      const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+      ['yaw','pitch','tf','asp'].forEach(k=>u[k]=gl.getUniformLocation(prog,k));
+      tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      ready=true;$('#panoLoading').remove();
+      const h=$('#panoHint');h.style.opacity=1;setTimeout(()=>h.style.opacity=0,3500);
+      bind();requestAnimationFrame(loop);
+    }catch(err){$('#panoLoading').textContent='No se pudo cargar la vista 360°: '+err.message;}
+  }
+  function resize(){const dpr=Math.min(devicePixelRatio||1,2);const w=canvas.clientWidth*dpr|0,h=canvas.clientHeight*dpr|0;if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,canvas.width,canvas.height);}
+  function loop(t){
+    const dt=Math.min(0.05,(t-lastT)/1000||0);lastT=t;
+    if(auto) yaw+=dt*0.12;
+    if(canvas.offsetParent!==null){resize();
+      gl.uniform1f(u.yaw,yaw);gl.uniform1f(u.pitch,pitch);gl.uniform1f(u.tf,Math.tan(fov/2));gl.uniform1f(u.asp,canvas.width/canvas.height);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+    requestAnimationFrame(loop);
+  }
+  function setAuto(a){auto=a;$('#panoAuto').textContent=a?'⏸ Giro automático':'▶ Giro automático';}
+  function bind(){
+    const wrap=$('#panoWrap');const pts=new Map();let lastDist=0;
+    wrap.addEventListener('pointerdown',e=>{if(e.target.closest('.pano-ui'))return;wrap.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});setAuto(false);});
+    wrap.addEventListener('pointermove',e=>{
+      if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+      if(pts.size===1){const k=fov/wrap.clientHeight;yaw-=(e.clientX-p.x)*k;pitch+=(e.clientY-p.y)*k;pitch=Math.max(-1.45,Math.min(1.45,pitch));}
+      p.x=e.clientX;p.y=e.clientY;
+      if(pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(lastDist)zoom((lastDist-d)*0.004);lastDist=d;}
+    });
+    const up=e=>{pts.delete(e.pointerId);if(pts.size<2)lastDist=0;};
+    wrap.addEventListener('pointerup',up);wrap.addEventListener('pointercancel',up);
+    wrap.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY*0.0012);setAuto(false);},{passive:false});
+    $('#panoAuto').onclick=()=>setAuto(!auto);
+    $('#panoFront').onclick=()=>{yaw=0.35;pitch=-0.12;fov=78*Math.PI/180;};
+    $('#panoFs').onclick=()=>{const el=wrap;(document.fullscreenElement?document.exitFullscreen():(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el));};
+  }
+  function zoom(dz){fov=Math.max(35*Math.PI/180,Math.min(105*Math.PI/180,fov+dz));}
+  return {init};
+})();
+
+/* ===================== motor (Web Audio) ===================== */
+const Engine=(()=>{
+  let ctx,master,filt,bufs=null,loopSrc=null,loopGain=null,shots=[],state='off',rpm=0,throttle=false,curve=null,last=0,view='fuera',loading=false;
+  const IDLE=800,MAX_SIM=2400;
+  // revoluciones aproximadas en la grabación original (segundos del archivo fuente)
+  const CURVE=[[0.30,0],[0.36,1300],[0.9,1000],[6.6,950],[7.4,800],[14.15,800],[14.45,1100],[15.0,820],[15.45,860],[16.15,1320],[16.7,830],[19.0,800],[19.3,0]];
+  const interp=t=>{if(t<=CURVE[0][0])return CURVE[0][1];for(let i=1;i<CURVE.length;i++){const [t1,r1]=CURVE[i],[t0,r0]=CURVE[i-1];if(t<=t1)return r0+(r1-r0)*(t-t0)/(t1-t0);}return 0;};
+  const b2a=uri=>{const s=atob(uri.slice(uri.indexOf(',')+1));const a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a.buffer;};
+  const decode=ab=>new Promise((res,rej)=>ctx.decodeAudioData(ab,res,rej));
+  function status(t){$('#engStatus').textContent=t;}
+  async function ensure(){
+    if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=0.9;filt=ctx.createBiquadFilter();filt.type='lowpass';filt.frequency.value=18000;filt.Q.value=0.4;master.connect(filt);filt.connect(ctx.destination);}
+    if(ctx.state==='suspended') ctx.resume();
+    if(!bufs){
+      if(loading) return false; loading=true; status('Cargando el sonido…');
+      await loadMedia();
+      const out={};for(const k of ['arranque','bucle','aceleron','original'])out[k]=await decode(b2a(AGP_MEDIA[k]));
+      bufs=out;loading=false;
+    }
+    return true;
+  }
+  function shot(buf,when,gainNode){const s=ctx.createBufferSource();s.buffer=buf;s.connect(gainNode);s.start(when);shots.push(s);s.onended=()=>{shots=shots.filter(x=>x!==s);};return s;}
+  function killAll(fade=0.35){
+    const now=ctx.currentTime;
+    if(loopGain){loopGain.gain.cancelScheduledValues(now);loopGain.gain.setTargetAtTime(0,now,fade/4);}
+    shots.forEach(s=>{try{s.stop(now+fade);}catch(e){}});
+    if(loopSrc){try{loopSrc.stop(now+fade);}catch(e){}}
+    loopSrc=null;loopGain=null;shots=[];curve=null;
+  }
+  async function toggle(){
+    if(!(await ensure()))return;
+    if(state==='off'||state==='original') return start();
+    stop();
+  }
+  function start(){
+    if(state==='original') killAll(0.1);
+    const t0=ctx.currentTime+0.06;
+    const g=ctx.createGain();g.connect(master);shot(bufs.arranque,t0,g);
+    loopGain=ctx.createGain();loopGain.connect(master);
+    loopSrc=ctx.createBufferSource();loopSrc.buffer=bufs.bucle;loopSrc.loop=true;loopSrc.connect(loopGain);loopSrc.start(t0+bufs.arranque.duration);
+    curve={t0,off:0.30,until:t0+bufs.arranque.duration,then:'idle'};
+    state='starting';ui();status('Arrancando… (en frío sube de vueltas y luego se estabiliza)');
+  }
+  function stop(){killAll(0.4);state='off';throttle=false;ui();status('Motor apagado.');}
+  async function blip(){
+    if(state!=='idle')return;
+    const now=ctx.currentTime,t0=now+0.04,d=bufs.aceleron.duration;
+    loopSrc.playbackRate.cancelScheduledValues(now);loopSrc.playbackRate.setTargetAtTime(1,now,0.02);
+    loopGain.gain.cancelScheduledValues(now);loopGain.gain.setTargetAtTime(0,t0,0.03);loopGain.gain.setTargetAtTime(1,t0+d-0.25,0.06);
+    const g=ctx.createGain();g.connect(master);shot(bufs.aceleron,t0,g);
+    curve={t0,off:13.9,until:t0+d-0.15,then:'idle'};state='blip';throttle=false;ui();status('Acelerón real grabado.');
+  }
+  async function original(){
+    if(!(await ensure()))return;
+    killAll(0.15);
+    const t0=ctx.currentTime+0.1,g=ctx.createGain();g.connect(master);shot(bufs.original,t0,g);
+    curve={t0,off:0.30,until:t0+bufs.original.duration,then:'off'};state='original';ui();status('Grabación original: arranque en frío, ralentí y dos acelerones.');
+  }
+  function setThrottle(on){if(state!=='idle'){throttle=false;return;}throttle=on;$('#engPedal').classList.toggle('press',on);}
+  function setView(v){view=v;$$('[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));if(!ctx)return;const now=ctx.currentTime;filt.frequency.setTargetAtTime(v==='dentro'?620:18000,now,0.08);master.gain.setTargetAtTime(v==='dentro'?1.15:0.9,now,0.08);}
+  function ui(){
+    const run=state!=='off'&&state!=='original';
+    $('#engStart').classList.toggle('run',run);$('#engStart').firstChild.textContent=run?'Apagar':'Arrancar';
+    $('#engPedal').disabled=state!=='idle';$('#engBlip').disabled=state!=='idle';
+    if(state!=='idle')$('#engPedal').classList.remove('press');
+  }
+  function tick(t){
+    const dt=Math.min(0.05,(t-last)/1000||0);last=t;
+    if(ctx){
+      const now=ctx.currentTime;
+      if(curve){
+        rpm=interp(curve.off+(now-curve.t0));
+        if(now>=curve.until){state=curve.then;curve=null;ui();if(state==='idle')status('Al ralentí. Mantén pulsado el pedal para acelerar.');if(state==='off'){rpm=0;status('Fin de la grabación.');}}
+      }else if(state==='idle'&&loopSrc){
+        const target=throttle?MAX_SIM:IDLE,rate=throttle?1900:1500;
+        rpm+=Math.max(-rate*dt,Math.min(rate*dt,target-rpm));
+        loopSrc.playbackRate.setTargetAtTime(rpm/IDLE,now,0.035);
+        loopGain.gain.setTargetAtTime(1+0.55*(rpm-IDLE)/(MAX_SIM-IDLE),now,0.05);
+      }else if(state==='off'){rpm=Math.max(0,rpm-2500*dt);}
+    }
+    Gauge.set(rpm+(state==='idle'&&!throttle?Math.sin(t/90)*12:0));
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  // controles
+  $('#engStart').addEventListener('click',toggle);
+  const ped=$('#engPedal');
+  ped.addEventListener('pointerdown',e=>{e.preventDefault();ped.setPointerCapture(e.pointerId);setThrottle(true);});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>ped.addEventListener(ev,()=>setThrottle(false)));
+  ped.addEventListener('contextmenu',e=>e.preventDefault());
+  document.addEventListener('keydown',e=>{if(e.code==='Space'&&$('#t-ficha').classList.contains('on')&&state==='idle'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();if(!e.repeat)setThrottle(true);}});
+  document.addEventListener('keyup',e=>{if(e.code==='Space'){setThrottle(false);if($('#t-ficha').classList.contains('on')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))e.preventDefault();}});
+  $('#engBlip').addEventListener('click',blip);
+  $('#engOrig').addEventListener('click',original);
+  $$('[data-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+  return {};
+})();
+
+/* cuentarrevoluciones */
+const Gauge=(()=>{
+  const svg=$('#gauge'),cx=150,cy=150,R=118,A0=-210,A1=30,MAX=7000;
+  const ang=r=>A0+(A1-A0)*Math.min(r,MAX)/MAX;
+  const pt=(a,r)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+  let h=`<circle cx="150" cy="150" r="140" fill="#0b0b0e" stroke="#2a2a31" stroke-width="2"/>`;
+  const arc=(r0,r1,rad,col,w)=>{const [x0,y0]=pt(ang(r0),rad),[x1,y1]=pt(ang(r1),rad);const large=(ang(r1)-ang(r0))>180?1:0;return `<path d="M${x0} ${y0} A${rad} ${rad} 0 ${large} 1 ${x1} ${y1}" fill="none" stroke="${col}" stroke-width="${w}"/>`;};
+  h+=arc(6500,7000,R,'#c8242b',10);
+  for(let r=0;r<=MAX;r+=250){const major=r%1000===0;const a=ang(r);const [x0,y0]=pt(a,R-(major?16:8)),[x1,y1]=pt(a,R+4);h+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${r>=6500?'#ff5a5f':'#ddd'}" stroke-width="${major?3:1.4}"/>`;if(major){const [tx,ty]=pt(a,R-34);h+=`<text x="${tx}" y="${ty+7}" fill="#eee" font-size="20" font-family="Bahnschrift,Arial Narrow,sans-serif" text-anchor="middle">${r/1000}</text>`;}}
+  h+=`<text x="150" y="112" fill="#888" font-size="11" text-anchor="middle" font-family="system-ui">x1000 /min</text>`;
+  h+=`<text id="gTxt" x="150" y="214" fill="#fff" font-size="30" font-weight="700" text-anchor="middle" font-family="Bahnschrift,Arial Narrow,sans-serif">0</text>`;
+  h+=`<text x="150" y="234" fill="#888" font-size="11" text-anchor="middle" font-family="system-ui">rpm</text>`;
+  h+=`<g id="gNeedle"><line x1="150" y1="150" x2="150" y2="${150-R+12}" stroke="#ff3b30" stroke-width="4" stroke-linecap="round"/><line x1="150" y1="150" x2="150" y2="172" stroke="#ff3b30" stroke-width="6" stroke-linecap="round"/></g><circle cx="150" cy="150" r="11" fill="#222" stroke="#555"/>`;
+  svg.innerHTML=h;
+  const needle=$('#gNeedle'),txt=$('#gTxt');let shown=-1;
+  return {set(r){r=Math.max(0,r);needle.setAttribute('transform',`rotate(${ang(r)+90} 150 150)`);const v=Math.round(r/10)*10;if(v!==shown){shown=v;txt.textContent=v;}}};
+})();
+
+/* ===================== datos compartidos de la demo ===================== */
+const KEY='agp-demo-v1';
+function seed(){
+  const D=openDays(6).map(dayKey);const now=Date.now(),m=60000;
+  return {
+    leads:[
+      {id:1,nom:'Daniel P.',canal:'cn',coche:'Porsche Macan S 2019',msg:'¿Tiene el libro de mantenimiento oficial? ¿Se puede ver mañana?',at:now-12*m,asig:null,estado:'nuevo'},
+      {id:2,nom:'Laura G.',canal:'wa',coche:'BMW X5 xDrive 25dA',msg:'Quiero entregar mi Audi Q5 de 2020 como parte del pago.',at:now-24*m,asig:'Javier',estado:'nuevo'},
+      {id:3,nom:'Iker S.',canal:'web',coche:'Mercedes EQS SUV 450',msg:'¿Financiáis a 96 meses? ¿Qué entrada mínima?',at:now-190*m,asig:'Marta',estado:'nuevo'},
+      {id:4,nom:'Rosa T.',canal:'ig',coche:'Porsche Macan 2023',msg:'¿Se puede ver el sábado por la mañana?',at:now-55*m,asig:'Sergio',estado:'respondido',resp:4},
+      {id:5,nom:'Antonio V.',canal:'tel',coche:'Volvo XC40 Recharge',msg:'Pide un vídeo del coche arrancando.',at:now-80*m,asig:'Elena',estado:'respondido',resp:18},
+      {id:6,nom:'Pablo R.',canal:'cn',coche:'Audi RS 6 Avant',msg:'Precio final al contado.',at:now-2*24*60*m,asig:'Javier',estado:'cita',resp:9}
+    ],
+    citas:[
+      {id:101,dia:D[0],h:'11:00',nom:'Rosa T.',coche:'Porsche Macan 2023',asig:'Sergio',conf:true,chk:[true,true,true,true]},
+      {id:102,dia:D[0],h:'17:00',nom:'Antonio V.',coche:'Volvo XC40 Recharge',asig:'Elena',conf:true,chk:[true,true,false,true]},
+      {id:103,dia:D[1],h:'10:00',nom:'Pablo R.',coche:'Audi RS 6 Avant',asig:'Javier',conf:false,chk:[true,false,false,false]},
+      {id:104,dia:D[1],h:'18:00',nom:'Nuria C.',coche:'Tasación de su Audi Q5',asig:'Marta',conf:true,chk:[true,true,true,true]},
+      {id:105,dia:D[2],h:'12:00',nom:'Hugo L.',coche:'BMW M4 Competition',asig:'Sergio',conf:true,chk:[true,true,true,false]},
+      {id:106,dia:D[3],h:'16:00',nom:'Carmen A.',coche:'Mercedes EQS SUV 450',asig:'Elena',conf:false,chk:[false,false,false,false]}
+    ],
+    tas:[
+      {id:201,nom:'Jorge M.',coche:'Audi Q5 40 TDI 2020 · 78.000 km',col:0,at:now-2*60*m},
+      {id:202,nom:'Nuria C.',coche:'Audi Q5 Sportback 2021 · 54.000 km',col:1,at:now-9*60*m},
+      {id:203,nom:'Raúl F.',coche:'BMW 320d 2018 · 120.000 km',col:2,at:now-20*60*m,oferta:'17.500 €'},
+      {id:204,nom:'Silvia B.',coche:'Mercedes GLC 300de 2022 · 41.000 km',col:3,at:now-30*60*m,oferta:'41.000 €'}
+    ],
+    tasks:[
+      {t:'Preparar el Volvo XC40 para la cita de las 17:00 (cargar la batería)',who:'Elena',done:false},
+      {t:'Foto 360° y sonido del motor del Audi RS 3 que ha entrado hoy',who:'Sergio',done:false},
+      {t:'Enviar la oferta de tasación a Nuria C. (vence hoy)',who:'Marta',done:false},
+      {t:'Llamar a Pablo R. para confirmar la cita de mañana',who:'Javier',done:true},
+      {t:'Pedir reseña a los 3 clientes con entrega esta semana',who:'Marta',done:false}
+    ],
+    ask:[
+      {nom:'Fernando M.',coche:'Ford Mustang GT',dias:1,estado:'pend'},
+      {nom:'Lucía R.',coche:'BMW M4 Competition',dias:2,estado:'enviada'},
+      {nom:'Óscar D.',coche:'Porsche Cayenne Coupé',dias:4,estado:'hecha'}
+    ],
+    rr:0,lastNew:null,seedDay:dayKey(new Date())
+  };
+}
+let DB;
+try{DB=JSON.parse(localStorage.getItem(KEY));}catch(e){DB=null;}
+if(!DB||DB.seedDay!==dayKey(new Date()))DB=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+
+/* ===================== reserva en la ficha ===================== */
+let bkDay=null,bkHour=null;
+function busy(dk,h){
+  if(DB.citas.some(c=>c.dia===dk&&c.h===h))return true;
+  const n=[...(dk+h)].reduce((a,c)=>a+c.charCodeAt(0),0);return n%5===0;
+}
+function renderBooking(){
+  const days=openDays(10);
+  if(!bkDay)bkDay=dayKey(days[0]);
+  $('#bkDays').innerHTML=days.map(d=>{const k=dayKey(d);return `<button class="day ${k===bkDay?'on':''}" data-d="${k}" type="button"><small>${wd.format(d)}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('es-ES',{month:'short'})}</small></button>`;}).join('');
+  const d=days.find(x=>dayKey(x)===bkDay)||days[0];
+  const isToday=dayKey(new Date())===bkDay;const nowH=new Date().getHours();
+  $('#bkSlots').innerHTML=slotsFor(d).map(h=>{const past=isToday&&parseInt(h)<=nowH;const dis=past||busy(bkDay,h);return `<button type="button" class="slot ${h===bkHour?'on':''}" data-h="${h}" ${dis?'disabled':''}>${h}</button>`;}).join('');
+  $('#bkBtn').textContent=bkHour?`Reservar el ${fmtDay.format(d)} a las ${bkHour}`:'Elige día y hora';
+}
+$('#bkDays').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;bkDay=b.dataset.d;bkHour=null;renderBooking();});
+$('#bkSlots').addEventListener('click',e=>{const b=e.target.closest('.slot');if(!b||b.disabled)return;bkHour=b.dataset.h;renderBooking();});
+$('#bkForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!bkHour){toast('Elige primero un día y una hora.');return;}
+  const nom=$('#bkName').value.trim(),tel=$('#bkTel').value.trim();
+  if(nom.length<2){toast('Escribe tu nombre.');return;}
+  if(tel.replace(/\D/g,'').length<9){toast('Revisa el teléfono: faltan números.');return;}
+  const order=['Sergio','Marta','Elena','Javier'];const asig=order[DB.rr%4];DB.rr++;
+  const extra=[$('#bkTest').checked?'prueba dinámica':null,$('#bkTrade').checked?'trae su coche a tasar':null].filter(Boolean);
+  const id=Date.now();
+  DB.citas.push({id,dia:bkDay,h:bkHour,nom,coche:'Porsche Macan S 2019'+(extra.length?' · '+extra.join(' y '):''),asig,conf:true,chk:[false,false,false,false],nuevo:true});
+  DB.leads.unshift({id:id+1,nom,canal:'web',coche:'Porsche Macan S 2019',msg:`Reserva online para el ${bkDay.split('-').reverse().join('/')} a las ${bkHour}`+(extra.length?' ('+extra.join(' y ')+')':''),at:Date.now(),asig,estado:'cita',resp:0});
+  DB.lastNew=id;save();
+  const d=new Date(bkDay+'T00:00');
+  $('#bkForm').style.display='none';
+  $('#bkOk').style.display='block';
+  $('#bkOk').innerHTML=`<div class="big-ok">✓</div><h3 style="color:#fff;font:700 26px/1.1 var(--cond);margin:0">¡Cita reservada!</h3>
+    <p style="color:#ccc;margin:6px 0 0">${esc(fmtLong.format(d))} a las ${bkHour}. Te atenderá ${esc(asig)}.</p>
+    <div class="wa-msg">Hola ${esc(nom.split(' ')[0])} 👋 Te confirmamos la visita para ver el <b>Porsche Macan S</b> el ${esc(fmtDay.format(d))} a las ${bkHour} en C/ Arroyo de los Prados 11, nave 9 (Pinto). El día antes te escribimos para confirmar que el coche te espera preparado. ¿Necesitas cambiar algo? Responde a este mensaje.<small>WhatsApp automático · ahora</small></div>
+    <div class="cta-row"><button class="btn btn-red" data-goto="trastienda">Ver cómo le llega al equipo →</button><button class="btn btn-out" id="bkAgain" type="button">Hacer otra reserva</button></div>`;
+  $('#bkAgain').onclick=()=>{bkHour=null;$('#bkForm').reset();$('#bkForm').style.display='block';$('#bkOk').style.display='none';renderBooking();};
+  boView='agenda';
+});
+
+/* ===================== trastienda ===================== */
+let boView='resumen';
+const CANAL={wa:['WhatsApp','s-wa'],cn:['coches.net','s-cn'],web:['Web','s-web'],ig:['Instagram','s-ig'],tel:['Llamada','s-tel']};
+const CHK=['Coche en exposición','Limpio y preparado','Batería cargada y probado','Documentación lista'];
+function mins(ts){return Math.max(0,Math.round((Date.now()-ts)/60000));}
+function durTxt(m){if(m<60)return m+' min';if(m<1440)return Math.floor(m/60)+' h '+(m%60?m%60+' min':'');return Math.floor(m/1440)+' d';}
+function semaforo(l){if(l.estado!=='nuevo')return `<span class="timer p-grn">✓ respondido en ${l.resp} min</span>`;const m=mins(l.at);const c=m<15?'p-grn':m<=30?'p-amb':'p-red';return `<span class="timer ${c}">⏱ ${durTxt(m)} sin responder</span>`;}
+function apptClass(c){return !c.chk.every(Boolean)&&c.dia===dayKey(new Date())?'alert':(!c.conf?'pend':'');}
+
+function renderBO(){
+  $$('#boSide [data-bo]').forEach(b=>b.classList.toggle('on',b.dataset.bo===boView));
+  $$('.bo-view').forEach(v=>v.classList.toggle('on',v.id==='bo-'+boView));
+  const pend=DB.leads.filter(l=>l.estado==='nuevo');
+  $('#bdgLeads').textContent=pend.length;$('#bdgLeads').style.display=pend.length?'':'none';
+  const todayK=dayKey(new Date());const hoy=DB.citas.filter(c=>c.dia===todayK).sort((a,b)=>a.h.localeCompare(b.h));
+  $('#bdgCitas').textContent=DB.citas.length;
+  $('#todayTxt').textContent=fmtLong.format(new Date());
+  // resumen
+  const late=pend.filter(l=>mins(l.at)>30);
+  const avgResp=(()=>{const r=DB.leads.filter(l=>l.resp!=null);return r.length?Math.round(r.reduce((a,l)=>a+l.resp,0)/r.length):0;})();
+  const tasDue=DB.tas.filter(t=>t.col<2&&mins(t.at)>16*60).length;
+  $('#sumKpis').innerHTML=`
+    <div class="card kpi ${pend.length?'bad':'good'}"><b>${pend.length}</b><span>contactos sin responder (${late.length} fuera de plazo)</span></div>
+    <div class="card kpi"><b>${avgResp} min</b><span>tiempo medio de respuesta</span></div>
+    <div class="card kpi"><b>${hoy.filter(c=>c.conf).length}/${hoy.length}</b><span>citas de hoy confirmadas</span></div>
+    <div class="card kpi ${tasDue?'bad':''}"><b>${tasDue}</b><span>tasaciones a punto de vencer (24 h)</span></div>`;
+  const alerts=[];
+  late.forEach(l=>alerts.push(`<div class="row-card" style="grid-template-columns:1fr auto"><div class="lead-txt"><b>${esc(l.nom)} · ${esc(l.coche)}</b><span>${l.asig?'Asignado a '+esc(l.asig):'Sin asignar'} · ${CANAL[l.canal][0]}</span></div>${semaforo(l)}</div>`));
+  hoy.filter(c=>!c.chk.every(Boolean)).forEach(c=>alerts.push(`<div class="row-card" style="grid-template-columns:1fr auto"><div class="lead-txt"><b>Cita ${c.h} · ${esc(c.coche)}</b><span>Falta: ${CHK.filter((_,i)=>!c.chk[i]).join(', ').toLowerCase()}</span></div><span class="timer p-red">coche sin preparar</span></div>`));
+  DB.tas.filter(t=>t.col<2&&mins(t.at)>16*60).forEach(t=>alerts.push(`<div class="row-card" style="grid-template-columns:1fr auto"><div class="lead-txt"><b>Tasación de ${esc(t.nom)}</b><span>${esc(t.coche)}</span></div><span class="timer p-amb">vence en ${Math.max(0,24-Math.floor(mins(t.at)/60))} h</span></div>`));
+  $('#sumAlerts').innerHTML=alerts.join('')||'<p class="note">Todo al día 👌</p>';
+  $('#sumToday').innerHTML=hoy.map(c=>`<div class="row-card" style="grid-template-columns:auto 1fr auto">${av(c.asig)}<div class="lead-txt"><b>${c.h} · ${esc(c.nom)}</b><span>${esc(c.coche)}</span></div><span class="pill ${c.conf?'p-grn':'p-amb'}">${c.conf?'confirmada':'pendiente'}</span></div>`).join('')||'<p class="note">Hoy no hay citas.</p>';
+  // contactos
+  $('#leadList').innerHTML=DB.leads.map(l=>`<div class="row-card ${l.id===DB.lastNew+1?'new':''}">
+    <span class="src ${CANAL[l.canal][1]}">${CANAL[l.canal][0]}</span>
+    <div class="lead-txt"><b>${esc(l.nom)} · ${esc(l.coche)}</b><span>«${esc(l.msg)}»</span></div>
+    <div class="lead-act">${semaforo(l)}
+      <select class="sm" data-asig="${l.id}"><option value="">Sin asignar</option>${Object.keys(STAFF).map(n=>`<option ${l.asig===n?'selected':''}>${n}</option>`).join('')}</select>
+      ${l.estado==='nuevo'?`<button class="sm pri" data-reply="${l.id}">Responder</button>`:`<span class="pill p-gry">${l.estado==='cita'?'con cita':'en curso'}</span>`}
+    </div></div>`).join('');
+  // agenda
+  const days=openDays(6);const hours=['10:00','11:00','12:00','13:00','16:00','17:00','18:00','19:00'];
+  let cal=`<div class="h"></div>`+days.map(d=>`<div class="h">${fmtDay.format(d)}</div>`).join('');
+  hours.forEach(h=>{cal+=`<div class="hr">${h}</div>`;days.forEach(d=>{const k=dayKey(d);const closed=d.getDay()===6&&parseInt(h)>=16;const c=DB.citas.find(x=>x.dia===k&&x.h===h);
+    cal+=`<div class="${closed?'closed':''}">${c?`<div class="appt ${apptClass(c)} ${c.id===DB.lastNew?'newc':''}" data-cita="${c.id}"><b>${esc(c.nom)}</b><span>${esc(c.coche)}</span><br><span>${esc(c.asig)} · ${c.chk.filter(Boolean).length}/4 listo</span></div>`:''}</div>`;});});
+  $('#cal').innerHTML=cal;
+  // tasaciones
+  const cols=['Recibida','En estudio','Oferta enviada','Cerrada'];
+  $('#kan').innerHTML=cols.map((cn,i)=>{const items=DB.tas.filter(t=>t.col===i);return `<div class="kcol"><h4>${cn}<span class="pill p-gry">${items.length}</span></h4>${items.map(t=>{const h=Math.floor(mins(t.at)/60);const left=24-h;return `<div class="kcard"><b>${esc(t.nom)}</b><div class="m">${esc(t.coche)}</div>${t.oferta?`<div class="m">Oferta: <b style="display:inline">${esc(t.oferta)}</b></div>`:''}<div class="f">${i<2?`<span class="timer ${left<=6?'p-red':left<=12?'p-amb':'p-grn'}">${left>0?'quedan '+left+' h':'vencida'}</span>`:`<span class="timer p-grn">respondida a tiempo</span>`}${i<3?`<button class="sm" data-adv="${t.id}">Avanzar →</button>`:''}</div></div>`;}).join('')}</div>`;}).join('');
+  // equipo
+  const st={Marta:[6,7,5,3,72],Javier:[5,9,4,2,58],Sergio:[7,5,6,4,88],Elena:[4,12,3,1,40]};
+  $('#team').innerHTML=Object.keys(STAFF).map(n=>{const mine=DB.leads.filter(l=>l.asig===n).length;const citas=DB.citas.filter(c=>c.asig===n).length;const s=st[n];return `<div class="tm"><div class="hd">${av(n)}<div><b>${n}</b><br><small class="note">Comercial</small></div></div>
+    <div class="st"><div><b>${mine+s[0]}</b>contactos esta semana</div><div><b>${s[1]} min</b>respuesta media</div><div><b>${citas}</b>citas en agenda</div><div><b>${s[3]}</b>ventas este mes</div></div>
+    <div style="margin-top:10px;font-size:13px">Objetivo del mes: ${s[4]} %</div><div class="prog"><i style="width:${s[4]}%"></i></div></div>`;}).join('');
+  $('#tasks').innerHTML=DB.tasks.map((t,i)=>`<label class="${t.done?'done':''}"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${esc(t.t)} <span class="pill p-gry">${esc(t.who)}</span></span></label>`).join('');
+  // reseñas
+  $('#rvAsk').innerHTML=DB.ask.map((a,i)=>`<div class="row-card" style="grid-template-columns:1fr auto"><div class="lead-txt"><b>${esc(a.nom)} · ${esc(a.coche)}</b><span>Entregado hace ${a.dias} ${a.dias===1?'día':'días'}</span></div>${a.estado==='pend'?`<button class="sm pri" data-ask="${i}">Pedir reseña</button>`:a.estado==='enviada'?'<span class="pill p-amb">petición enviada</span>':'<span class="pill p-grn">★★★★★ recibida</span>'}</div>`).join('');
+}
+$('#boSide').addEventListener('click',e=>{const b=e.target.closest('[data-bo]');if(!b)return;if(b.dataset.bo==='reset'){DB=seed();save();boView='resumen';renderBO();toast('Demo reiniciada.');return;}boView=b.dataset.bo;renderBO();});
+document.addEventListener('change',e=>{
+  const s=e.target.closest('[data-asig]');if(s){const l=DB.leads.find(x=>x.id==s.dataset.asig);l.asig=s.value||null;save();renderBO();toast(l.asig?`${l.nom} asignado a ${l.asig}. Le llega un aviso al móvil.`:'Contacto sin asignar.');}
+  const t=e.target.closest('[data-task]');if(t){DB.tasks[+t.dataset.task].done=t.checked;save();renderBO();}
+  const c=e.target.closest('[data-chk]');if(c){const ci=DB.citas.find(x=>x.id==c.dataset.cita);ci.chk[+c.dataset.chk]=c.checked;save();renderBO();openCita(ci.id);}
+});
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-reply]');if(r){openReply(+r.dataset.reply);return;}
+  const a=e.target.closest('[data-adv]');if(a){const t=DB.tas.find(x=>x.id==a.dataset.adv);t.col++;if(t.col===2&&!t.oferta)t.oferta='a valorar';save();renderBO();toast(t.col===2?'Oferta enviada al cliente por WhatsApp.':'Tasación movida.');return;}
+  const k=e.target.closest('[data-ask]');if(k){DB.ask[+k.dataset.ask].estado='enviada';save();renderBO();toast('Petición de reseña enviada por WhatsApp con el enlace directo.');return;}
+  const ap=e.target.closest('[data-cita]');if(ap&&ap.classList.contains('appt')){openCita(+ap.dataset.cita);return;}
+});
+function openCita(id){
+  const c=DB.citas.find(x=>x.id===id);const d=new Date(c.dia+'T00:00');
+  $('#drawerBody').innerHTML=`<h3>${esc(c.nom)}</h3><p class="note" style="margin:0 0 12px">${esc(fmtLong.format(d))} · ${c.h} · ${esc(c.asig)}</p>
+   <p style="margin:0 0 12px"><b>${esc(c.coche)}</b></p>
+   <p>${c.conf?'<span class="pill p-grn">✓ Confirmada por WhatsApp</span>':'<span class="pill p-amb">Pendiente de confirmar</span>'} <span class="pill p-gry">Recordatorio 24 h antes</span></p>
+   <h4 style="margin:18px 0 4px">Preparación del coche</h4>
+   <div class="checks">${CHK.map((t,i)=>`<label><input type="checkbox" data-chk="${i}" data-cita="${c.id}" ${c.chk[i]?'checked':''}> ${t}</label>`).join('')}</div>
+   <p class="note" style="margin-top:12px">${c.chk.every(Boolean)?'✓ Todo listo: el día antes se envía al cliente «Tu coche te espera preparado».':'Si mañana a las 10:00 falta algo, se avisa a '+esc(c.asig)+' y a gerencia.'}</p>
+   <div class="cta-row">${c.conf?'':'<button class="btn btn-red" id="cConf">Enviar confirmación</button>'}<button class="btn btn-ghost" id="cSold">El coche se ha vendido</button></div>`;
+  $('#drawer').classList.add('on');
+  const cc=$('#cConf');if(cc)cc.onclick=()=>{c.conf=true;save();renderBO();openCita(id);toast('Confirmación enviada por WhatsApp.');};
+  $('#cSold').onclick=()=>{toast(`Aviso enviado a ${c.nom}: el coche se ha vendido; le proponemos 3 alternativas parecidas.`);};
+}
+$('#drawerX').onclick=()=>$('#drawer').classList.remove('on');
+function openReply(id){
+  const l=DB.leads.find(x=>x.id===id);const first=l.nom.split(' ')[0];
+  const tpl=l.msg.toLowerCase().includes('financ')?`Hola ${first}, soy ${l.asig||'Marta'}, de Auto Gallery Premium. Sí, financiamos hasta 96 meses según tu perfil. Si me dices la entrada que tienes pensada, te paso hoy mismo una cuota orientativa del ${l.coche}. ¿Te viene bien que te llame?`
+    :l.msg.toLowerCase().includes('parte del pago')?`Hola ${first}, soy ${l.asig||'Javier'}, de Auto Gallery Premium. ¡Claro! Mándanos 6 fotos de tu coche, los km y la ficha técnica, y en menos de 24 h tienes la tasación. ¿Quieres que la combinemos con una visita para ver el ${l.coche}?`
+    :`Hola ${first}, soy ${l.asig||'Sergio'}, de Auto Gallery Premium. Sí, el ${l.coche} tiene el historial de mantenimiento y te lo enseñamos en la visita. ¿Te reservo mañana? Tengo hueco a las 11:00 y a las 17:00.`;
+  $('#modal').innerHTML=`<h3 style="margin:0 0 4px">Responder a ${esc(l.nom)}</h3><p class="note" style="margin:0 0 10px">Plantilla sugerida · ${CANAL[l.canal][0]}</p><textarea id="replyTxt">${esc(tpl)}</textarea><div class="cta-row"><button class="btn btn-wa" id="replySend" style="background:#1faa53;color:#fff">Enviar</button><button class="btn btn-ghost" id="replyCancel">Cancelar</button></div>`;
+  $('#modalBg').classList.add('on');
+  $('#replyCancel').onclick=()=>$('#modalBg').classList.remove('on');
+  $('#replySend').onclick=()=>{l.estado='respondido';l.resp=mins(l.at);if(!l.asig)l.asig='Sergio';save();$('#modalBg').classList.remove('on');renderBO();toast(`Respuesta enviada a ${l.nom}.`);};
+}
+$('#modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')$('#modalBg').classList.remove('on');});
+setInterval(()=>{if($('#t-trastienda').classList.contains('on'))renderBO();},30000);
+
+/* créditos */
+$('#credits').innerHTML='Créditos de la maqueta: fotos del Porsche Macan S de la web de Auto Gallery Premium. Sonido: «Porsche Macan S 3.0 V6 Biturbo Exhaust Sound», de Erwin Lindsen (YouTube), con licencia <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, vía <a href="https://commons.wikimedia.org/wiki/File:Porsche_Macan_-_engine_and_exhaust_sound_(YouTube_e-yPgEy2uhY).opus">Wikimedia Commons</a>. Interior 360° de muestra: «Yaris Interior Garage», de Greg Zaal (<a href="https://polyhaven.com/a/yaris_interior_garage">Poly Haven</a>), dominio público (CC0).';
+
+/* arranque */
+const start=(location.hash||'#hoy').slice(1);
+showTab(['hoy','plan','ficha','trastienda'].includes(start)?start:'hoy');
+</script>
+</body>
+</html>
