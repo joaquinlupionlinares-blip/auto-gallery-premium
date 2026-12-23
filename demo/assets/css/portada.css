@@ -1,8 +1,8 @@
 /* ============ Portada: el coche quieto con los datos alrededor, y el rótulo de la marca en la pared ============ */
 .gx{height:auto}
 .gx-sticky{position:relative;top:auto;height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
-  padding:clamp(76px,9vh,96px) clamp(18px,4vw,56px) clamp(86px,11vh,112px);--t0:1.05s;--st:.085s;--sw:2.95s}
-.gx-sticky.fast{--t0:.2s;--st:.035s;--sw:1.15s}
+  padding:clamp(76px,9vh,96px) clamp(18px,4vw,56px) clamp(86px,11vh,112px);--t0:1.05s;--st:.085s;--sw:.15s}
+.gx-sticky.fast{--t0:.2s;--st:.035s;--sw:.1s}
 .gx-sticky::after{display:none}
 .gx-sticky::before{z-index:0}
 .gx-stage{z-index:0}.gx-stage-c{z-index:2}.gx-dark{z-index:3}.gx-stage-l{z-index:4}.gx-glare,.gx-flare{z-index:4}
@@ -64,9 +64,9 @@
 .gx-dato b{font:700 clamp(34px,3.7vw,62px)/.95 var(--disp);letter-spacing:-.02em;background:linear-gradient(120deg,#fff 35%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .gx-dato span{font-size:clamp(13.5px,1.05vw,16.5px);color:#d3d7de;line-height:1.35}
 .gx-dato::after{content:"";width:38px;height:2px;border-radius:2px;background:var(--grad);margin-top:6px}
-.gx-sticky.on .gx-dato{animation:gxIn .9s cubic-bezier(.2,.7,.2,1) calc(var(--sw) - .9s + var(--i) * .14s) both}
+.gx-sticky.on .gx-dato{animation:gxIn .8s cubic-bezier(.2,.7,.2,1) calc(var(--i) * .12s) both}
 .gx-cta{grid-area:cta;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-top:10px}
-.gx-sticky.on .gx-cta{animation:gxIn 1s cubic-bezier(.2,.7,.2,1) calc(var(--sw) - .2s) both}
+.gx-sticky.on .gx-cta{animation:gxIn .9s cubic-bezier(.2,.7,.2,1) .35s both}
 .gx-lema{font:700 clamp(20px,2vw,30px)/1.1 var(--disp);margin:0;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.9)}
 .gx-cta .hero-cta{justify-content:center;margin:0}
 .gx-links{justify-content:center;margin-top:0}
