@@ -1,0 +1,148 @@
+/* ============ Portada: el coche quieto con los datos alrededor, y el rótulo de la marca en la pared ============ */
+.gx{height:auto}
+.gx-sticky{position:relative;top:auto;height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
+  padding:clamp(76px,9vh,96px) clamp(18px,4vw,56px) clamp(86px,11vh,112px);--t0:1.05s;--st:.085s;--sw:2.95s}
+.gx-sticky.fast{--t0:.2s;--st:.035s;--sw:1.15s}
+.gx-sticky::after{display:none}
+.gx-sticky::before{z-index:0}
+.gx-stage{z-index:0}.gx-stage-c{z-index:2}.gx-dark{z-index:3}.gx-stage-l{z-index:4}.gx-glare,.gx-flare{z-index:4}
+.gx-intro{z-index:5;top:30vh;top:30svh}
+.gx-ignite{z-index:5;bottom:auto;top:calc(83vh - 132px);top:calc(83svh - 132px)}
+#gxFrameC{filter:brightness(calc(.4 + .5 * var(--room,0))) contrast(calc(1.12 - .06 * var(--room,0))) saturate(calc(.55 + .45 * var(--room,0)))}
+.gx-sticky.static #gxFrameC{filter:none}
+.gx-sticky.static .lg::before{opacity:1}
+
+/* botones de sonido: fila propia arriba, para no pisar el rótulo */
+.gx-ui{position:relative;z-index:7;top:auto;right:auto;order:-1;align-self:flex-end;margin:0 0 10px}
+
+/* ---------- rótulo ---------- */
+.gx-rotulo{position:relative;z-index:1;isolation:isolate;margin:0 auto;width:min(100%,1240px);container-type:inline-size;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.5cqi,18px);font:inherit;line-height:1;pointer-events:none;
+  filter:brightness(calc(1 + var(--rev,0) * .45))}
+.gx-rotulo::before{content:"";position:absolute;z-index:-1;inset:-35% -6% -20%;background:radial-gradient(ellipse 50% 50% at 50% 58%,color-mix(in srgb,var(--acc) 42%,transparent),transparent 70%);opacity:0;filter:blur(14px)}
+.gx-sticky.on .gx-rotulo::before{animation:rtWall 1.6s var(--sw) both}
+.rt-row{display:flex;width:100%;justify-content:center}
+.rt-big{gap:2.1%}
+.rt-w{display:flex;gap:.45%}
+.rt-auto{flex:269 0 0}.rt-gal{flex:423 0 0}
+.rt-sub{height:calc(100cqi * 23 / 708);width:22%;justify-content:space-between}
+.rt-sub .rt-l{flex:none!important;height:100%}
+.rt-sub .lg{height:100%;width:auto;display:inline-block;vertical-align:top}
+.rt-p{--i:calc(11 + var(--k))}
+.rt-l{display:block;position:relative}
+.lg{display:block;width:100%;position:relative;overflow:hidden;background:#fff;-webkit-mask-image:var(--logo);mask-image:var(--logo);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.gx-rotulo .lg{background:linear-gradient(180deg,#3a3d45,#16171b 52%,#2b2d33)}
+.gx-rotulo .lg::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#ffffff 0,#eef0f3 44%,#b7bbc3 53%,#f6f7f9 100%);opacity:0}
+.gx-rotulo .lg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.98) 48%,color-mix(in srgb,var(--acc2) 70%,#fff) 52%,transparent 70%);transform:translateX(-140%)}
+.gx-sticky.igniting .rt-l,.gx-sticky.on .rt-l{animation:rtHalo 1.4s calc(var(--t0) + var(--i) * var(--st)) both}
+.gx-sticky.igniting .gx-rotulo .lg::before,.gx-sticky.on .gx-rotulo .lg::before{animation:rtOn 1.4s calc(var(--t0) + var(--i) * var(--st)) both}
+.gx-sticky.on .gx-rotulo .lg::after{animation:rtSweep 1.2s calc(var(--sw) + var(--i) * .045s) cubic-bezier(.45,0,.2,1) both}
+.gx-sticky.igniting .rt-sub,.gx-sticky.on .rt-sub{animation:rtSpread 1.5s calc(var(--t0) + 10 * var(--st)) cubic-bezier(.16,.84,.2,1) both}
+@keyframes rtOn{0%{opacity:0}5%{opacity:.85}9%{opacity:.08}15%{opacity:1}19%{opacity:.3}28%{opacity:1}100%{opacity:1}}
+@keyframes rtHalo{0%{filter:drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent)}
+  28%{filter:drop-shadow(0 0 9px rgba(255,255,255,.8)) drop-shadow(0 0 34px color-mix(in srgb,var(--acc) 95%,transparent))}
+  100%{filter:drop-shadow(0 0 3px rgba(255,255,255,.4)) drop-shadow(0 0 22px color-mix(in srgb,var(--acc) 60%,transparent))}}
+@keyframes rtSweep{to{transform:translateX(140%)}}
+@keyframes rtSpread{from{width:22%}to{width:72%}}
+@keyframes rtWall{to{opacity:.75}}
+/* marca de texto (demo genérica) */
+.rt-t{font:800 calc(100cqi / 6.2)/1 var(--disp);letter-spacing:.02em;color:#2a2c31}
+.gx-sticky.igniting .rt-t,.gx-sticky.on .rt-t{animation:rtTxt 1.4s calc(var(--t0) + var(--i) * var(--st)) both}
+@keyframes rtTxt{0%{color:#2a2c31}5%{color:#fff}9%{color:#333}15%{color:#fff}100%{color:#fff;text-shadow:0 0 22px color-mix(in srgb,var(--acc) 70%,transparent)}}
+@media (prefers-reduced-motion:reduce){
+  .gx-sticky.on .rt-l,.gx-sticky.on .gx-rotulo .lg::before,.gx-sticky.on .gx-rotulo .lg::after,.gx-sticky.on .rt-sub{animation-duration:.01s;animation-delay:0s}}
+
+/* ---------- coche y datos ---------- */
+.gx-body{position:relative;z-index:6;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr) minmax(0,1fr);grid-template-rows:1fr 1fr auto;
+  grid-template-areas:"d1 car d3" "d2 car d4" "cta cta cta";column-gap:clamp(12px,2vw,32px);margin-top:calc(-1 * clamp(26px,5.5vh,64px))}
+.gx-sticky:not(.on) .gx-body{visibility:hidden}
+.gx-car{grid-area:car;position:relative;min-height:clamp(230px,40vh,470px);pointer-events:none}
+.gx-datos{display:contents}
+.gx-dato{display:flex;flex-direction:column;gap:6px;align-self:center;text-shadow:0 4px 26px rgba(0,0,0,.9)}
+.gx-dato:nth-child(1){grid-area:d1}.gx-dato:nth-child(2){grid-area:d2}.gx-dato:nth-child(3){grid-area:d3}.gx-dato:nth-child(4){grid-area:d4}
+.gx-dato:nth-child(n+3){text-align:right;align-items:flex-end}
+.gx-dato:nth-child(odd){align-self:end;margin-bottom:clamp(10px,2.4vh,26px)}.gx-dato:nth-child(even){align-self:start;margin-top:clamp(10px,2.4vh,26px)}
+.gx-dato b{font:700 clamp(34px,3.7vw,62px)/.95 var(--disp);letter-spacing:-.02em;background:linear-gradient(120deg,#fff 35%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gx-dato span{font-size:clamp(13.5px,1.05vw,16.5px);color:#d3d7de;line-height:1.35}
+.gx-dato::after{content:"";width:38px;height:2px;border-radius:2px;background:var(--grad);margin-top:6px}
+.gx-sticky.on .gx-dato{animation:gxIn .9s cubic-bezier(.2,.7,.2,1) calc(var(--sw) - .9s + var(--i) * .14s) both}
+.gx-cta{grid-area:cta;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-top:10px}
+.gx-sticky.on .gx-cta{animation:gxIn 1s cubic-bezier(.2,.7,.2,1) calc(var(--sw) - .2s) both}
+.gx-lema{font:700 clamp(20px,2vw,30px)/1.1 var(--disp);margin:0;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.9)}
+.gx-cta .hero-cta{justify-content:center;margin:0}
+.gx-links{justify-content:center;margin-top:0}
+/* pedal: en el coche, abajo a la derecha */
+.gx-rev{position:absolute;z-index:7;top:auto;right:1%;bottom:2%;transform:none;pointer-events:auto}
+.gx-rev.press{transform:scale(.93)}
+
+/* ---------- logo pequeño ---------- */
+.brand-img{display:inline-flex;align-items:center;gap:10px}
+.brand-img .lg{display:inline-block;width:auto}
+.brand .lg,.brand i.lg{background:#fff;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.brand-img .lg.emb{height:34px}
+.brand-word{display:inline-flex}.brand-word .lg{height:27px}
+.w-head .brand-img .lg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 38%,var(--acc2) 50%,transparent 62%);transform:translateX(-140%);animation:lgSheen 7s 3.5s infinite}
+@keyframes lgSheen{0%{transform:translateX(-140%)}18%,100%{transform:translateX(140%)}}
+.w-foot .brand-img .lg.emb{height:40px}.w-foot .brand-word .lg{height:32px}
+.bo-brand .brand-img .lg.emb{height:30px}.bo-brand .brand-word .lg{height:22px}
+.bo-brand small{margin-left:0}
+.doc-logo .brand-img .lg{background:#111}.doc-logo .brand-img .lg.emb{height:30px}.doc-logo .brand-word .lg{height:24px}
+
+@media (max-width:1279px) and (min-width:981px){.mode-bo .bo-brand .brand-word{display:none}}
+@media (max-width:980px){
+  .gx-sticky{padding-top:72px;padding-bottom:96px}
+  .gx-rotulo{gap:clamp(6px,2cqi,12px)}
+  .gx-dato:nth-child(odd),.gx-dato:nth-child(even){align-self:start;margin:0}
+  .gx-body{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto;grid-template-areas:"car car" "d1 d3" "d2 d4" "cta cta";row-gap:16px;margin-top:calc(-1 * clamp(18px,7vw,60px))}
+  .gx-car{min-height:0;aspect-ratio:1.75}
+  .gx-dato b{font-size:clamp(30px,8vw,46px)}
+  .gx-rev{top:auto;right:0;bottom:-4px;width:70px;height:70px}
+  .gx-ignite{top:calc(80vh - 132px);top:calc(80svh - 132px)}
+  .gx-cta .hero-cta{flex-direction:column;align-items:stretch;width:100%;max-width:440px}
+  .brand-img .lg.emb{height:28px}.brand-word .lg{height:22px}
+}
+@media (max-width:640px){.w-head .brand-word .lg{height:17px}.w-head .brand-img{gap:7px}.w-head .brand-img .lg.emb{height:26px}
+  .rt-big{flex-direction:column;align-items:center;gap:clamp(6px,2.2cqi,12px)}
+  .rt-gal{flex:none;width:100%}.rt-auto{flex:none;width:calc(100% * 269 / 423)}
+  .rt-sub{height:calc(100cqi * 23 / 423 * .8)}}
+@media (min-width:641px) and (max-width:980px){.gx-body{margin-top:-1.5vw}.gx-car{aspect-ratio:2.05}}
+@media (max-width:380px){.w-head .brand-word .lg{height:14px}.w-head .brand-img .lg.emb{height:22px}}
+@media (min-width:981px) and (max-height:760px){.gx-rotulo{width:min(100%,1000px)}.gx-lema{display:none}}
+@media (max-height:500px) and (orientation:landscape){
+  .gx-sticky{padding:60px 16px 18px}
+  .gx-ui{position:absolute;top:58px;right:12px;margin:0}
+  .gx-rotulo{width:min(58vw,560px)}
+  .rt-big{flex-direction:row}.rt-gal{flex:423 0 0;width:auto}.rt-auto{flex:269 0 0;width:auto}.rt-sub{height:calc(100cqi * 23 / 708)}
+  .gx-body{grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);grid-template-rows:1fr 1fr auto;grid-template-areas:"d1 car d3" "d2 car d4" "cta cta cta";margin-top:-14px}
+  .gx-car{aspect-ratio:auto;min-height:46vh}
+  .gx-dato b{font-size:26px}.gx-dato span{font-size:12px}.gx-dato::after{display:none}
+  .gx-lema,.gx-links{display:none}
+  .gx-cta .hero-cta{flex-direction:row;max-width:none}
+  .gx-intro{top:54vh;top:54svh}
+  .gx-ignite{top:54vh;top:54svh}
+}
+.rt-txt{flex-direction:row!important;gap:0!important}
+
+/* ---------- aviso: para encender la web hay que arrancar el coche ---------- */
+.gx-hint{position:absolute;z-index:5;left:50%;top:calc(83vh - 132px);top:calc(83svh - 132px);transform:translate(-50%,calc(-100% - 22px));display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s,transform .8s}
+.gx-hint.in{opacity:1}
+.gx-hint.out{opacity:0;transform:translate(-50%,calc(-100% - 50px))}
+.gx-hint-k{font:700 11px var(--body);letter-spacing:.26em;text-transform:uppercase;color:#fff;background:var(--grad);padding:5px 10px;border-radius:999px;box-shadow:0 6px 24px color-mix(in srgb,var(--acc) 45%,transparent)}
+.gx-hint b{font:700 clamp(22px,2.3vw,30px)/1.12 var(--disp);color:#fff;text-shadow:0 0 30px #000,0 2px 12px #000}
+.gx-hint i{width:2px;height:20px;background:linear-gradient(#fff,transparent);animation:drop 1.6s infinite;margin-top:2px}
+.gx-ignite em{font-size:15px;font-weight:700;color:#fff;letter-spacing:.04em}
+.gx-ignite.nudge{animation:igNudge .9s}
+@keyframes igNudge{0%,100%{transform:translateX(-50%) scale(1)}30%{transform:translateX(-50%) scale(1.09)}55%{transform:translateX(-50%) scale(.97)}75%{transform:translateX(-50%) scale(1.03)}}
+.gx-intro{top:24vh;top:24svh}
+@media (max-width:980px){.gx-hint{top:calc(80vh - 132px);top:calc(80svh - 132px)}.gx-hint b{font-size:24px}}
+@media (max-height:500px) and (orientation:landscape){.gx-hint{left:auto;right:4vw;top:22svh;transform:none;align-items:center}.gx-hint.out{transform:translateY(-20px)}.gx-hint b{font-size:19px}.gx-hint i{display:none}
+  .gx-ignite.nudge{animation:none}}
+.gx-hint b .grad{background:none;-webkit-text-fill-color:currentColor;color:var(--acc2);text-shadow:0 0 22px color-mix(in srgb,var(--acc) 80%,transparent),0 2px 10px #000}
+.gx-ignite em{animation:hintB 2.4s ease-in-out infinite}
+@keyframes hintB{50%{opacity:.62}}
+@media (max-width:640px){.gx-hint b{font-size:21px}.gx-hint b br{display:block}}
+@media (max-height:500px) and (orientation:landscape){
+  .gx-sticky:not(.on) .gx-ui{display:none}
+  .gx-intro{top:56svh;left:5vw;width:52vw}.gx-intro .gx-tag,.gx-intro small{display:none}
+  .gx-hint{top:20svh;right:3vw}.gx-hint-k{display:none}
+}
+.gx-hint{width:max-content;max-width:92vw}

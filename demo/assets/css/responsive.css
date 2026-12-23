@@ -1,0 +1,232 @@
+/* ============ DEMO-CAR · medidas de ordenador, tablet y móvil (web y trastienda) ============ */
+
+/* ---------- en todos los tamaños ---------- */
+/* en la trastienda, el selector Web/Trastienda se va a la esquina para no tapar el contenido */
+body.mode-bo #modeSwitch{left:auto;right:16px;bottom:16px;transform:none;padding:4px}
+body.mode-bo #modeSwitch button{padding:8px 14px;font-size:13px}
+body.mode-bo .bo-view{padding-bottom:96px}
+.bo-webbtn{display:none}
+body:has(#drawer:not([hidden])) #modeSwitch,body.scan-open #modeSwitch{opacity:0;pointer-events:none}
+body.scan-open{overflow:hidden}
+.bo-side{height:100vh;height:100dvh}
+.bo-scrim{display:none}
+.bo-tab{display:none}
+.modal{max-height:calc(100dvh - 32px)}
+input[type=date],input[type=time]{color-scheme:dark}
+/* dedos: objetivos de 40 px como mínimo y texto de 16 px en los campos (el iPhone no hace zoom) */
+@media (pointer:coarse){
+  .field input:not([type=checkbox]):not([type=radio]):not([type=range]),.field select,.field textarea,.inp,.ms-row textarea,.ms-row select,.ms-comp>input,.ms-search input,.bo-search input,#cpTx,.ms-tp input,.ms-tp textarea{font-size:16px}
+  .btn-xs{height:36px;padding:0 12px;font-size:13px}
+  .btn-sm{height:42px}
+  .bo-nav button{min-height:44px}
+  .adm-tabs button{padding:12px 14px 14px}
+  .chk{min-height:46px}
+  .icon-btn{width:44px;height:44px}
+  .scan-h{width:44px;height:44px;margin:-22px 0 0 -22px}
+}
+
+/* ---------- ordenador grande ---------- */
+@media (min-width:1600px){
+  .bo-view{padding:30px 40px;max-width:1680px;width:100%;margin:0 auto}
+}
+
+/* ---------- portátil pequeño y tablet en horizontal: menú solo con iconos ---------- */
+@media (min-width:981px) and (max-width:1279px){
+  .bo-side{width:78px;flex-basis:78px;padding:14px 8px}
+  .bo-brand{justify-content:center}
+  .bo-brand b,.bo-brand i,.bo-brand small{display:none}
+  .bo-roles{padding:4px 0 10px}
+  .bo-roles small{display:none}
+  .bo-roles>div{grid-template-columns:1fr 1fr;gap:4px}
+  .bo-roles button{padding:5px 0;border-radius:10px}
+  .bo-roles button span{display:none}
+  .bo-roles button .avatar{width:24px;height:24px;font-size:11px}
+  .bo-nav button{justify-content:center;padding:11px 0;font-size:0;gap:0}
+  .bo-nav button i{font-size:18px;width:auto}
+  .bo-nav button.on::before{left:-8px}
+  .bo-nav em{position:absolute;top:3px;right:6px;margin:0;font-size:10px;padding:0 5px;min-width:16px}
+  .bo-nav-sep{font-size:0;padding:0;margin:10px 12px;height:1px;background:var(--line)}
+  .bo-me{justify-content:center;padding:10px 0}
+  .bo-me>div:last-child{display:none}
+  .bo-view{padding:22px}
+  .fj-team{grid-template-columns:repeat(2,1fr)}
+  .ms-wrap{grid-template-columns:280px 1fr}
+}
+
+/* ---------- tablet en vertical y móviles: menú lateral que se desliza ---------- */
+@media (max-width:980px){
+  .bo-side{width:280px;flex-basis:280px;transition:transform .3s cubic-bezier(.2,.7,.2,1);overflow-y:auto}
+  .bo-scrim{display:block;position:fixed;inset:0;z-index:190;background:rgba(0,0,0,.55);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
+  .bo-scrim.on{opacity:1;pointer-events:auto}
+  .bo-top{gap:10px}
+  .bo-search{max-width:none}
+  .bell-pop{position:fixed;top:64px;right:12px;left:auto;width:min(360px,calc(100vw - 24px))}
+  .fj-team{grid-template-columns:repeat(2,1fr)}
+  .ms-wrap{grid-template-columns:250px 1fr;height:calc(100dvh - 230px)}
+  .bo-grid.g3,.bo-grid.g4{grid-template-columns:repeat(2,1fr)}
+  .adm-form .bo-grid.g3{grid-template-columns:repeat(3,1fr)}
+  .pv-paper{padding:12px}
+  .doc{padding:34px 30px 26px}
+  .scan-pick{grid-template-columns:1fr 1fr}
+  .scan-pick .scan-opt:last-child{grid-column:1/-1}
+  .drawer{width:min(560px,100vw)}
+}
+
+/* ---------- móvil ---------- */
+@media (max-width:640px){
+  /* barra inferior propia de la trastienda */
+  body.mode-bo .bo-tab{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:300;background:rgba(10,11,14,.96);backdrop-filter:blur(14px);border-top:1px solid var(--line2);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bo-tab button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:12px;color:var(--mut);font-size:11px;font-weight:600;position:relative;min-height:50px}
+  .bo-tab button i{font-style:normal;font-size:19px;line-height:1.2}
+  .bo-tab button.on{color:#fff;background:rgba(255,75,43,.12)}
+  .bo-tab em{position:absolute;top:2px;left:calc(50% + 6px);font-style:normal;font-size:10px;font-weight:700;background:var(--acc);color:#fff;border-radius:8px;padding:0 5px;min-width:16px;text-align:center}
+  .bo-tab em:empty{display:none}
+  body.kb-open .bo-tab{display:none}
+  body.mode-bo #modeSwitch{display:none}
+  .bo-webbtn{display:flex;margin:10px 12px 4px;justify-content:center}
+  body.mode-bo .bo-view{padding:14px 12px calc(92px + env(safe-area-inset-bottom))}
+  .bo-burger{display:none!important}
+  .bo-top{padding:8px 12px;gap:8px}
+  .bo-search{height:40px;padding:0 10px}
+  .bo-top-r{gap:8px}
+  .fich-btn{padding:0 11px;height:40px}
+  .fich-btn span{font-size:12.5px}
+  .fich-pop{position:fixed;top:60px;left:12px;right:12px;width:auto}
+  .bo-h{margin-bottom:14px;align-items:flex-start}
+  .bo-h h1{font-size:25px}
+  .bo-h p{font-size:13.5px}
+  .bo-h .acts{width:100%}
+  .bo-h .acts .btn{flex:1 1 auto}
+  .bo-h .acts .seg{flex:1 1 100%;justify-content:space-between}
+  .bo-h .acts .seg button{flex:1}
+  .bo-grid.g3,.bo-grid.g4,.adm-form .bo-grid.g3{grid-template-columns:1fr}
+  .adm-form .bo-grid.g2{grid-template-columns:1fr}
+  .card{padding:16px;border-radius:18px}
+  .adm-card{padding:12px}
+  /* ventanas como hoja que sube desde abajo */
+  .modal-bg{padding:0;align-items:end}
+  .modal{width:100%;max-height:94dvh;border-radius:22px 22px 0 0;padding:22px 16px calc(18px + env(safe-area-inset-bottom));animation:sheetUp .32s cubic-bezier(.2,.7,.2,1)}
+  .modal.wide{width:100%}
+  .drawer{padding:20px 16px calc(24px + env(safe-area-inset-bottom))}
+  /* tablas convertidas en tarjetas */
+  .tbl-cards thead{display:none}
+  .tbl-cards,.tbl-cards tbody,.tbl-cards tfoot{display:block}
+  .tbl-cards tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--s2)}
+  .tbl-cards td{border:0;padding:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .tbl-cards td::before{content:attr(data-l);font-size:11px;color:var(--mut2);font-weight:600;letter-spacing:.02em}
+  .tbl-cards td[data-l=""]::before{display:none}
+  .tbl-cards td:first-child{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .tbl-cards td:first-child::before{display:none}
+  .tbl-cards td.go{grid-column:1/-1;align-items:flex-end}
+  .tbl-cards td.num{white-space:normal}
+  .tbl-cards tfoot tr{background:transparent;border-style:dashed}
+  .tbl-cards tfoot td{display:block}
+  .tbl-cards tfoot td::before{display:none}
+  .tbl-cards tr:hover td{background:transparent}
+  /* papeles */
+  .pp-p{flex-wrap:wrap}
+  .pp-p .btn{width:100%}
+  .pp-step{flex-wrap:wrap}
+  .pp-step .pp-bs,.pp-step>.btn{width:100%;justify-content:stretch}
+  .pp-step .pp-bs .btn,.pp-step>.btn{flex:1}
+  .pv-top{margin-right:44px}
+  .pv-top h2{font-size:19px}
+  .pv-acts{width:100%}.pv-acts .btn{flex:1 1 auto}
+  .pv-paper{padding:8px;margin:0 -8px;max-height:none;border-radius:12px}
+  .doc{padding:22px 16px 18px;font-size:12.5px}
+  .doc-hd{flex-direction:column;gap:8px}.doc-emp{text-align:left}
+  .doc-h1{font-size:17px}
+  .doc-partes,.doc-firmas,.doc-dni{grid-template-columns:1fr}
+  .doc-meta,.doc-tot{min-width:0;width:100%}
+  .doc-t th{width:46%}
+  .doc-wm{font-size:22px}
+  .sign-grid{grid-template-columns:1fr}
+  .sign-b canvas{height:160px}
+  /* escáner a pantalla completa */
+  .dscan{padding:0}
+  .scan-in{border-radius:0;height:100%;max-height:none;padding:14px 14px calc(14px + env(safe-area-inset-bottom));border:0}
+  .scan-pick{grid-template-columns:1fr}
+  .scan-opt{flex-direction:row;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:14px}
+  .scan-opt small{flex:1 1 100%;padding-left:40px}
+  .scan-cam{aspect-ratio:3/4;max-height:58dvh}
+  .scan-acts .btn{flex:1}
+  /* mensajes: lista o conversación, una cosa cada vez */
+  .ms-wrap{grid-template-columns:1fr;height:calc(100dvh - 290px);min-height:420px}
+  .ms-wrap .ms-pane{display:none}
+  .ms-wrap.pane .ms-list{display:none}
+  .ms-wrap.pane .ms-pane{display:flex}
+  .ms-back{display:inline-grid}
+  .ms-m{max-width:88%}
+  .ms-tpls{grid-template-columns:1fr}
+  .ms-rr{flex-wrap:wrap}.ms-rr .btn{width:100%}
+  .ms-rg header{flex-wrap:wrap}
+  .ms-auto{margin-left:0;flex:1 1 100%}
+  /* horas */
+  .fj-hoy{grid-template-columns:1fr}
+  .fj-big b{font-size:34px}
+  .fj-acts{justify-content:stretch}.fj-acts .btn{flex:1}
+  .fj-team{grid-template-columns:1fr}
+  .fj-semh select{margin-left:0;width:100%}
+  .fj-c{flex-wrap:wrap}.fj-ca{width:100%}.fj-ca .btn{flex:1}
+  /* ajustes */
+  .aj-modos{grid-template-columns:1fr}
+  .aj-h{flex-wrap:wrap}.aj-h b{min-width:0;flex:1 1 100%}
+  .aj-mx{margin:0 -12px;padding:0 12px}
+  .aj-mx tbody th{min-width:140px;font-size:12.5px;position:sticky;left:0;background:var(--s1);z-index:1}
+  /* agenda: se desliza por días, con el de hoy a la vista */
+  .cal-wrap{scroll-snap-type:x mandatory;margin:0 -12px;padding:0 12px}
+  .cal{grid-template-columns:44px repeat(6,calc((100vw - 80px) / 2));min-width:0}
+  .cal-hd,.cal-col{scroll-snap-align:start}
+  .cal-time{padding-right:4px;font-size:10px}
+  /* selector de persona más grande para el dedo */
+  .bo-roles button{padding:10px 2px}
+}
+/* web en el móvil: el paso a la trastienda va en la cabecera y no flota sobre el contenido */
+.w-bo-btn{display:none}
+@media (max-width:640px){
+  body.mode-web #modeSwitch{display:none}
+  .w-bo-btn{display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.06);font-weight:700;font-size:12.5px;position:relative;white-space:nowrap}
+  .w-bo-btn i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font:700 11px/18px var(--body);font-style:normal;padding:0 5px;text-align:center}
+  .bo-side{z-index:320}
+  .bo-scrim{z-index:310}
+}
+@media (max-width:380px){.w-bo-btn span{display:none}.w-bo-btn{width:40px;justify-content:center;padding:0}}
+/* ajustes: en el móvil, los permisos se ven persona a persona */
+.aj-pp{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.aj-pp button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 10px;border-radius:14px;border:1px solid var(--line);background:var(--s2);font-size:12px;font-weight:600;color:var(--mut);min-width:64px}
+.aj-pp button.on{border-color:var(--acc);background:rgba(255,75,43,.12);color:var(--tx)}
+.aj-list{display:flex;flex-direction:column}
+.aj-list label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 4px;border-top:1px solid var(--line);font-size:14px}
+.aj-list h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);margin:16px 4px 6px}
+/* poca altura (móvil en horizontal) */
+@media (max-height:500px) and (orientation:landscape){
+  .bo-h{margin-bottom:10px}.bo-h p{display:none}.bo-h h1{font-size:22px}
+  .bo-top{padding-top:6px;padding-bottom:6px}
+  .gx-intro{left:6vw;top:54%;transform:translateY(-50%);width:54vw;text-align:left}
+  .gx-intro.out{transform:translateY(-62%)}
+  .gx-intro p{font-size:clamp(26px,4.6vw,40px);margin:8px 0}
+  .gx-ignite{left:auto;right:9vw;bottom:auto;top:54%;transform:translateY(-50%) scale(.68)}
+  .gx-ignite.in{transform:translateY(-50%) scale(.78)}
+  .gx-ignite.done{transform:translateY(-50%) scale(1.2)}
+  .gx-ignite em{display:none}
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- móvil pequeño (360 px) ---------- */
+@media (max-width:380px){
+  .bo-search span{display:none}
+  .fich-btn span{display:none}
+  .fich-btn{padding:0 13px}
+  .bo-tab button{font-size:10px}
+  .tbl-cards tr{grid-template-columns:1fr}
+}
+
+/* ---------- móvil en horizontal: poca altura ---------- */
+@media (max-height:500px) and (orientation:landscape){
+  .ms-wrap{height:auto;min-height:0}
+  .ms-msgs{max-height:55vh}
+  .modal{max-height:100dvh}
+  .scan-stage canvas,.scan-res canvas{max-height:52dvh}
+  .scan-cam{max-height:60dvh;aspect-ratio:16/9}
+}
+@media (max-width:640px){.ms-row select{flex:1 1 140px;min-width:0}}
