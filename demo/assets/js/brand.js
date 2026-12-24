@@ -51,3 +51,4 @@ const BRAND=MARCAS[MARCA_ACTIVA];
   };
   BRAND.pon=pon;pon();
 })();
+window.BRAND=BRAND;

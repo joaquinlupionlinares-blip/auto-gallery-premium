@@ -115,3 +115,4 @@ const Dni=(()=>{
   Bus.on('web:show',()=>{if(ui&&!ui.hidden)close();});
   return {scan,close,_detecta:detecta,_ejemplo:ejemplo,_warp:warp,_ordena:ordena};
 })();
+window.Dni=Dni;

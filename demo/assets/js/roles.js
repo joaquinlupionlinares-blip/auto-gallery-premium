@@ -98,3 +98,4 @@ const Roles=(()=>{
   set(who,false);
   return {set,get role(){return role;},get who(){return who;}};
 })();
+window.Roles=Roles;

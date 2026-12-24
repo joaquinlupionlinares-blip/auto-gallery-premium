@@ -209,3 +209,18 @@ body.alta-on{overflow:hidden}
 
 /* los avisos se ven también con el asistente abierto */
 .toast{z-index:9500}
+
+/* Píntalo en el móvil: tira encima del coche */
+.sr-quick{display:none}
+@media (max-width:760px){
+  .sr-quick{display:flex;flex-direction:column;gap:8px;position:absolute;left:0;right:0;top:38px;z-index:4;padding:0 12px}
+  .sq-fins,.sq-sw{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .sq-fins::-webkit-scrollbar,.sq-sw::-webkit-scrollbar{display:none}
+  .sq-fins button{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(10,10,12,.62);backdrop-filter:blur(6px);color:#ddd;font:600 13px/1 Inter,sans-serif}
+  .sq-fins button.on{border-color:var(--acc,#e3262f);color:#fff;background:rgba(227,38,47,.22)}
+  .sq-sw button{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:var(--c);box-shadow:inset 0 -6px 10px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.25)}
+  .sr-quick.sq-mate .sq-sw button{box-shadow:inset 0 -4px 8px rgba(0,0,0,.25)}
+  .sq-sw button.on{border-color:#fff;transform:scale(1.12);box-shadow:0 0 0 3px rgba(227,38,47,.6)}
+  .sq-sw{padding:4px 3px}
+  .sr-stage .sr-hint{top:128px;white-space:nowrap;font-size:12px;padding:6px 12px}
+}

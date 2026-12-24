@@ -100,8 +100,8 @@ const Piloto=(()=>{
     log('precio30',`Precio del ${c.nombre} actualizado a ${eur(a.p)} en la web y los portales`,{k:'car',id:a.car},{min:6});
     let n=0;gente.forEach(p=>{if(whats(`lead:${p.l.id}`,{nom:p.l.nom,tel:p.l.tel},`Hola ${p.l.nom.split(' ')[0]} 👋 El ${c.nombre} que te gustó acaba de bajar a ${eur(a.p)}. ¿Te lo reservamos para que lo veas?`))n++;});
     log('precio30',n?`${n} aviso${n>1?'s':''} por WhatsApp a quien le dio «me gusta» y dejó su móvil`:'Nadie había dejado su móvil para este coche: no hay avisos que enviar',{k:'car',id:a.car},{min:n*2,avisos:n});
-    DB.feed.unshift({ico:'€',t:`Bajada aprobada: ${c.nombre} a ${eur(a.p)}${n?` · ${n} avisos enviados`:''}`,at:Date.now(),nuevo:true});
-    save();Bus.emit('bo:changed',{});toast(`✅ ${esc(c.nombre)} a ${eur(a.p)}${n?` · ${n} avisos por WhatsApp`:''}`,3600);
+    DB.feed.unshift({ico:'€',t:`Bajada aprobada: ${c.nombre} a ${eur(a.p)}${n?` · ${n} aviso${n>1?'s':''} enviado${n>1?'s':''}`:''}`,at:Date.now(),nuevo:true});
+    save();Bus.emit('bo:changed',{});toast(`✅ ${esc(c.nombre)} a ${eur(a.p)}${n?` · ${n} aviso${n>1?'s':''} por WhatsApp`:''}`,3600);
   }
   function descartar(aid){const a=P().aprobar.find(x=>x.id===aid);if(!a)return;a.st='descartado';save();Bus.emit('bo:changed',{});}
 

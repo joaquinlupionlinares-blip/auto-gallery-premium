@@ -50,8 +50,16 @@ const Showroom=(()=>{
   $('#srShot').onclick=async()=>{
     if(!view)return;const bg={estudio:['#3a3f4a','#08090b'],atardecer:['#8a4520','#0b0706'],noche:['#16253f','#020306']}[sel.env];
     await ARDoor.qrCanvas();const c=view.snapshot(bg);ARDoor.brand(c.getContext('2d'),c.width,c.height,{name:PK.value.name,kicker:'ASÍ LO QUIERO'});logAct('foto','macan',PK.value.name);
-    const a=document.createElement('a');a.href=c.toDataURL('image/jpeg',.9);a.download='mi-macan-demo-car.jpg';a.click();
+    const a=document.createElement('a');a.href=c.toDataURL('image/jpeg',.9);a.download=`mi-macan-${typeof BRAND!=='undefined'?BRAND.id:'demo'}.jpg`;a.click();
     const f=document.createElement('div');f.className='sr-flash';stage.appendChild(f);setTimeout(()=>f.remove(),600);toast('📸 Foto guardada en tus descargas');
   };
+  /* móvil: tira de acabados y colores encima del coche, para pintarlo sin perderlo de vista (va sincronizada con #srPaint) */
+  const Q=document.createElement('div');Q.className='sr-quick';Q.id='srQuick';
+  Q.innerHTML=`<div class="sq-fins">${CarSpin.FINISHES.map(([k,t])=>`<button data-qf="${k}">${t}</button>`).join('')}</div><div class="sq-sw">${CarSpin.COLORS.map((c,i)=>`<button data-qc="${i}" style="--c:${c[1]||c[2]}" aria-label="${c[0]}"></button>`).join('')}</div>`;
+  $('#srStage').appendChild(Q);
+  const qsync=()=>{const v=PK.value;$$('[data-qf]',Q).forEach(b=>b.classList.toggle('on',b.dataset.qf===v.finish));$$('[data-qc]',Q).forEach(b=>b.classList.toggle('on',+b.dataset.qc===v.idx));Q.className='sr-quick sq-'+v.finish;};
+  ['pointerdown','mousedown','touchstart'].forEach(t=>Q.addEventListener(t,e=>e.stopPropagation(),{passive:true}));
+  Q.addEventListener('click',e=>{e.stopPropagation();const f=e.target.closest('[data-qf]'),c=e.target.closest('[data-qc]');if(f)$(`#srPaint [data-fin="${f.dataset.qf}"]`)?.click();if(c)$(`#srPaint [data-pc="${c.dataset.qc}"]`)?.click();qsync();});
+  $('#srPaint').addEventListener('click',()=>setTimeout(qsync,0));qsync();
   return {HOT,PK,get view(){return view;}};
 })();

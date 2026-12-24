@@ -167,7 +167,7 @@ const Alta=(()=>{
                    {id:nid(),dia:h.dTt,h:h.hTt,car:id,net:['tt'],fmt:'Reel',txt:`${car.marca} ${car.modelo} · ${car.cv} CV`,nuevo:true,alta:id}];
       const redes=!window.Piloto||Piloto.activa('alta');A.redes=redes;
       if(redes)DB.posts.push(...posts);else posts.length=0;
-      DB.altas.push({id,at,por,placa:c.placa,car,anuncio:A.anuncio||c.anuncio,mercado:c.mercado,canales:{...A.canales},traza:{posts:posts.map(p=>p.id),feedAt:at}});
+      DB.altas=DB.altas||[];DB.altas.push({id,at,por,placa:c.placa,car,anuncio:A.anuncio||c.anuncio,mercado:c.mercado,canales:{...A.canales},traza:{posts:posts.map(p=>p.id),feedAt:at}});
       DB.vehLegal=DB.vehLegal||{};DB.vehLegal[id]={mat:c.placa,vin:c.vin,fmat:'2025-03-14',itv:'2029-03-14',regimen:'rebu',alta:true};
       DB.pub=DB.pub||{};DB.pub[id]={w:1,p:1,r:1};
       DB.feed.unshift({ico:'⛟',t:`${por} ha publicado el ${car.marca} ${car.modelo}: web, portales${redes?' y redes programadas':''}`,at,nuevo:true,alta:id});
@@ -223,7 +223,7 @@ const Alta=(()=>{
     previa:()=>paso4(),
     tab:b=>{const cw=$('#alCar');cw.scrollTo({left:cw.clientWidth*+b.dataset.i,behavior:'smooth'});},
     publicar:b=>pubUI(b),
-    web:()=>{const id=A?.cat?.id;cerrar();setMode('web');if(window.ACT?.['clear-filters'])ACT['clear-filters']();setTimeout(()=>{scrollToId('stock');},350);},
+    web:()=>{const id=A?.cat?.id;cerrar();setMode('web');if(ACT['clear-filters'])ACT['clear-filters']();setTimeout(()=>{scrollToId('stock');},350);},
     cal:()=>{cerrar();boGo('redes');},
     deshacer:()=>{const id=A?.cat?.id;const r=deshacer(id);if(!r.ok){toast(r.motivo,3800);return;}cerrar();toast('↶ Publicación deshecha: el coche ya no está en la web ni en el calendario.');if(BO.view==='stock')boGo('stock');}
   };
