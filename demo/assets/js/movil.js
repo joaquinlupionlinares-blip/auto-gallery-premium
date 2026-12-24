@@ -12,10 +12,10 @@
   new MutationObserver(()=>{scrim.classList.toggle('on',side.classList.contains('open'));}).observe(side,{attributes:true,attributeFilter:['class']});
   scrim.onclick=()=>side.classList.remove('open');
   /* barra inferior en el móvil: lo más usado que tenga permitido + «Más» */
-  const ICO={inicio:'◎',leads:'⚡',agenda:'▦',papeles:'📄',mensajes:'💬',stock:'⛟',redes:'◈',resenas:'★',fichajes:'⏱',tasaciones:'⇄',equipo:'☷',campanas:'➚',ia:'✦',ajustes:'⚙'};
-  const TXT={inicio:'Inicio',leads:'Clientes',agenda:'Agenda',papeles:'Papeles',mensajes:'Mensajes',stock:'Stock',redes:'Redes',resenas:'Reseñas',fichajes:'Horas',tasaciones:'Tasar',equipo:'Equipo',campanas:'Campañas',ia:'IA',ajustes:'Ajustes'};
-  const BN={leads:'nLeads',agenda:'nCitas',papeles:'nPap',mensajes:'nMsg',tasaciones:'nTas',resenas:'nRes',fichajes:'nFich'};
-  const ORDEN={jefe:['inicio','leads','agenda','papeles','mensajes'],comercial:['inicio','leads','agenda','papeles','mensajes'],taller:['inicio','agenda','stock','tasaciones','fichajes'],marketing:['inicio','redes','resenas','mensajes','campanas']};
+  const ICO={inicio:'◎',piloto:'✈',leads:'⚡',agenda:'▦',papeles:'📄',mensajes:'💬',stock:'⛟',redes:'◈',resenas:'★',fichajes:'⏱',tasaciones:'⇄',equipo:'☷',campanas:'➚',ia:'✦',ajustes:'⚙'};
+  const TXT={inicio:'Inicio',piloto:'Piloto',leads:'Clientes',agenda:'Agenda',papeles:'Papeles',mensajes:'Mensajes',stock:'Stock',redes:'Redes',resenas:'Reseñas',fichajes:'Horas',tasaciones:'Tasar',equipo:'Equipo',campanas:'Campañas',ia:'IA',ajustes:'Ajustes'};
+  const BN={piloto:'nPil',leads:'nLeads',agenda:'nCitas',papeles:'nPap',mensajes:'nMsg',tasaciones:'nTas',resenas:'nRes',fichajes:'nFich'};
+  const ORDEN={jefe:['inicio','leads','agenda','piloto','papeles'],comercial:['inicio','leads','agenda','papeles','mensajes'],taller:['inicio','agenda','stock','tasaciones','fichajes'],marketing:['inicio','redes','resenas','mensajes','campanas']};
   const tab=document.createElement('nav');tab.className='bo-tab';tab.id='boTab';tab.setAttribute('aria-label','Secciones');$('#appBo').appendChild(tab);
   function pinta(){const who=Perm.who;const pref=(ORDEN[Perm.perfil(who)]||ORDEN.jefe).filter(v=>Perm.can(v));const extra=Perm.VIEWS.map(v=>v[0]).filter(v=>Perm.can(v)&&!pref.includes(v));const items=[...pref,...extra].slice(0,4);
     tab.innerHTML=items.map(v=>`<button data-tv="${v}" class="${BO.view===v?'on':''}"><i>${ICO[v]||'•'}</i><span>${TXT[v]||v}</span>${BN[v]?`<em data-bn="${BN[v]}"></em>`:''}</button>`).join('')+`<button data-tv="mas"><i>☰</i><span>Más</span></button>`;badges();}

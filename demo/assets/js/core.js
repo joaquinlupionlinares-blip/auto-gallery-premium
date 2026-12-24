@@ -194,7 +194,7 @@ function load(){try{const s=localStorage.getItem(DB_KEY);if(s){const d=JSON.pars
 load();
 /* otra pestaña ha guardado: esta toma sus datos para no pisar facturas ni números con datos viejos */
 window.addEventListener('storage',e=>{if(e.key!==DB_KEY||!e.newValue)return;let d;try{d=JSON.parse(e.newValue);}catch(_){return;}if(!d||d.v!==1)return;
-  const abierto=$('#drawer')?.hidden===false||$('#modalBg')?.hidden===false;DB=d;
+  const abierto=$('#drawer')?.hidden===false||$('#modalBg')?.hidden===false;DB=d;try{if(typeof mergeAltas==='function')mergeAltas();}catch(_){}
   if(abierto){try{closeModal();closeDrawer();}catch(_){}try{toast('Otra pestaña ha cambiado los datos: esta ventana se ha puesto al día. Repite lo que estabas haciendo.',5200);}catch(_){}}
   try{Bus.emit('db:sync',{});Bus.emit('bo:changed',{});}catch(_){}});
 const nid=()=>++DB.seq;
@@ -203,6 +203,20 @@ DB.precios=DB.precios||{};
 const PRECIO_ORIG={};CARS.forEach(c=>{PRECIO_ORIG[c.id]={precio:c.precio,antes:c.antes};});
 function applyPrices(){CARS.forEach(c=>{const p=DB.precios[c.id];if(p&&p<PRECIO_ORIG[c.id].precio){c.antes=PRECIO_ORIG[c.id].antes||PRECIO_ORIG[c.id].precio;c.precio=p;}else{c.precio=PRECIO_ORIG[c.id].precio;c.antes=PRECIO_ORIG[c.id].antes;}c.cuota=cuota(c.precio);});}
 applyPrices();
+/* coches publicados desde la trastienda («Publica un coche en 1 minuto»): viven en DB.altas y se suman a CARS al final */
+const ALTA_REQ=['id','marca','modelo','version','ano','km','comb','cambio','cv','precio','tipo','tags','etq','img','fotos','color','largo','ancho','anchoE','cons','unid','plazas','maletero','prop','cond','uso','prio'];
+function cocheValido(c){try{return !!c&&typeof c==='object'&&ALTA_REQ.every(k=>c[k]!=null)&&Array.isArray(c.tags)&&Array.isArray(c.fotos)&&c.fotos.length>0
+  &&['Carrocería','Interior','Mecánica','Neumáticos'].every(k=>typeof c.cond[k]==='number')&&['ciudad','familia','disfrutar','km'].every(k=>typeof c.uso[k]==='number')
+  &&['eco','espacio','potencia','tec'].every(k=>typeof c.prio[k]==='number')&&!/^data:/.test(c.img)&&!c.fotos.some(f=>/^data:/.test(f))&&!CARS.some(x=>x.id===c.id&&!x.alta);}catch(e){return false;}}
+function mergeAltas(){try{
+  const quiero=new Map((DB.altas||[]).filter(a=>a&&cocheValido(a.car)).map(a=>[a.id,a]));
+  for(let i=CARS.length-1;i>=0;i--)if(CARS[i].alta&&!quiero.has(CARS[i].id)){delete PRECIO_ORIG[CARS[i].id];CARS.splice(i,1);}
+  quiero.forEach((a,id)=>{if(CARS.some(x=>x.id===id))return;
+    const c={...a.car,alta:true,altaAt:a.at,dest:0,dias:Math.max(0,Math.floor((Date.now()-a.at)/864e5))};
+    c.nombre=`${c.marca} ${c.modelo}`;CARS.push(c);PRECIO_ORIG[id]={precio:c.precio,antes:c.antes};});
+  (DB.altas||[]).forEach(a=>{if(a&&!cocheValido(a.car)&&!CARS.some(x=>x.id===a.id))console.warn('coche publicado incompleto, se ignora',a.id);});
+}catch(e){console.error('mergeAltas',e);}applyPrices();}
+mergeAltas();
 
 /* ---------- bus de eventos ---------- */
 const Bus={h:{},on(e,f){(this.h[e]=this.h[e]||[]).push(f);},emit(e,p){(this.h[e]||[]).forEach(f=>{try{f(p);}catch(err){console.error(err);}});}};

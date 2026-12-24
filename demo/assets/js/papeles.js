@@ -278,6 +278,10 @@ const Papeles=(()=>{
   ACT['pp-contrato']=a=>{const v=venta(+a.dataset.id);if(!Perm.need('contratos','generar contratos'))return;if(contratoDe(v))return;
     const n=Adm.next('CV');if(!n)return;v.num=n;v.fecha=hoy();const d=addDoc('CV',{k:'venta',id:v.id},n,txtContratoVenta(v));v.st='contrato';setEstado(v);if(!tras(v.id))nuevoTras(v);
     Adm.log(`Contrato ${n} generado para ${v.comprador.nom}`,'📄');save();Bus.emit('bo:changed',{});closeDrawer();ver(d.id);};
+  /* el piloto automático: con el DNI escaneado, deja el contrato preparado (nunca emite facturas) */
+  function prepararContrato(vid){const v=venta(vid);if(!v||v.st!=='borrador'||contratoDe(v))return null;
+    const n=Adm.next('CV');if(!n)return null;v.num=n;v.fecha=hoy();const d=addDoc('CV',{k:'venta',id:v.id},n,txtContratoVenta(v));v.st='contrato';setEstado(v);if(!tras(v.id))nuevoTras(v);
+    Adm.log(`Contrato ${n} preparado solo al escanear el DNI de ${v.comprador.nom}`,'📄');save();return d;}
   ACT['pp-facturar']=a=>{const v=venta(+a.dataset.id);if(!Perm.need('facturas','emitir facturas'))return;if(facturaDe(v)){toast('Esta venta ya tiene factura');return;}
     if(contratoDe(v)?.st!=='firmado'){toast('Primero hay que firmar el contrato');return;}
     if(!confirm(`¿Emitir la factura de ${v.comprador.nom} por ${M(v.precio)}? Una factura emitida no se borra: si hay un error, se hace una rectificativa.`))return;
@@ -301,7 +305,7 @@ const Papeles=(()=>{
     const l=DB.leads.find(x=>x.id===v.lead);if(l){l.col='vendido';(l.hist=l.hist||[]).push([Date.now(),'Coche entregado']);}
     Adm.log(`Entregado: ${carTxt(v.car)} a ${v.comprador.nom}`,'🔑');save();Bus.emit('bo:changed',{});toast('🔑 Entregado. Se programan solos el aviso de la ITV y la revisión.');abrir('venta',v.id);};
   ACT['pp-dni']=a=>{if(!Perm.need('dni','escanear el DNI'))return;const k=a.dataset.k,id=+a.dataset.id;const lado=(s,next)=>window.Dni.scan({titulo:`DNI · ${s==='A'?'anverso (la cara de la foto)':'reverso'}`,key:`dni:${k}:${id}:${s}`,onDone:next});
-    closeDrawer();lado('A',()=>lado('R',async()=>{if(k==='venta')await dniSync(venta(id));else{compra(id).dni=1;save();}Adm.log('DNI escaneado y recortado','🪪');Bus.emit('bo:changed',{});abrir(k,id);}));};
+    closeDrawer();lado('A',()=>lado('R',async()=>{if(k==='venta')await dniSync(venta(id));else{compra(id).dni=1;save();}Adm.log('DNI escaneado y recortado','🪪');Bus.emit('bo:changed',{});abrir(k,id);try{window.Piloto?.emit('dni',{k,id});}catch(e){console.error(e);}}));};
   /* el lead abre la venta con un toque */
   const leadOrig=openLead;openLead=function(id){leadOrig(id);if($('#drawer').hidden||!Perm.can('contratos'))return;const l=DB.leads.find(x=>x.id===id);if(!l)return;const v=DB.ventas.find(x=>x.lead===id&&x.st!=='anulada');
     $('#drawerIn').insertAdjacentHTML('beforeend',`<div class="pp-lead"><b>📄 Papeles</b>${v?`<button class="btn btn-dark btn-sm" data-act="pp-abrir" data-k="venta" data-id="${v.id}">Ver la venta ${esc(v.num||'')}</button>`:`<button class="btn btn-acc btn-sm" data-act="pp-nueva" data-lead="${id}">Preparar venta y contrato</button>`}</div>`);};
@@ -379,5 +383,6 @@ const Papeles=(()=>{
   sembrar();migrar();
   /* la web pinta los coches antes de que carguen los papeles: se repinta con el estado al día */
   const repinta=()=>{try{renderGrid();}catch(e){}};repinta();Bus.on('db:sync',repinta);Bus.on('bo:changed',()=>{if(!document.body.classList.contains('mode-bo'))repinta();});
-  return {count,abrir,ver,venta,compra,doc,tras,TIT,full,pendientes};
+  return {count,abrir,ver,venta,compra,doc,tras,TIT,full,pendientes,prepararContrato};
 })();
+window.Papeles=Papeles;

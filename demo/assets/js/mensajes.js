@@ -145,3 +145,4 @@ const Mensajes=(()=>{
   function open(key,cli){const t=getThread(key,cli);save();S.tab='conv';S.cur=t.id;S.pane=true;if(Perm.can('mensajes'))boGo('mensajes');else compose({cli,key});}
   return {compose,open,unread,recordatorios,enviar,getThread};
 })();
+window.Mensajes=Mensajes;

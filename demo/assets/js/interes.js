@@ -3,9 +3,9 @@
 const Interes=(()=>{
   /* cifras de cada coche (7 días): base de la demo + lo que pasa de verdad */
   function stats(id){const c=carById(id);
-    const vistas=120+hash(c.id)%540+(c.tour?400:0)+actCount('vista',id,7);
+    const vistas=(c.alta?0:120+hash(c.id)%540+(c.tour?400:0))+actCount('vista',id,7);
     const likes=likesOf(id);
-    const fotos=2+hash(c.id+'f')%9+(c.tour?6:0)+actCount('selfie',id,7)+actCount('foto',id,7);
+    const fotos=(c.alta?0:2+hash(c.id+'f')%9+(c.tour?6:0))+actCount('selfie',id,7)+actCount('foto',id,7);
     const pruebas=DB.citas.filter(x=>x.car===id&&x.tipo==='prueba').length;
     const leads=DB.leads.filter(l=>l.car===id).length;
     return {c,vistas,likes,fotos,pruebas,leads};}
@@ -49,3 +49,4 @@ const Interes=(()=>{
   ini.html=function(){const t=totals();return _h.call(this).replace('<div class="bo-grid g4"',`<div class="card in-card" style="margin-top:18px"><div class="card-h"><h3>♥ Lo que más gusta en la web</h3><small class="mut">${fmtK(t.likes)} me gusta · ${t.fotos} fotos compartidas con tu marca esta semana</small></div>${rankHtml(5)}</div><div class="bo-grid g4"`);};
   return {stats,people,rankHtml,totals,idea};
 })();
+window.Interes=Interes;

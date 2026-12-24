@@ -300,15 +300,15 @@ const iaSug=c=>{if(DB.precios[c.id]||c.dias<30)return null;const pct=c.dias>55?2
 BO.views.stock={
   html(){
     const val=CARS.filter(c=>estado(c.id)!=='vendido').reduce((a,c)=>a+c.precio,0);
-    return `<div class="bo-h"><div><h1>Stock</h1><p>${CARS.length} coches · ${eur(val)} en exposición · la IA vigila el precio de cada uno frente al mercado.</p></div><div class="acts"><button class="btn btn-acc btn-sm" data-act="add-car">+ Añadir coche</button></div></div>
+    return `<div class="bo-h"><div><h1>Stock</h1><p>${CARS.length} coches · ${eur(val)} en exposición · la IA vigila el precio de cada uno frente al mercado.</p></div><div class="acts"><button class="btn btn-acc btn-sm" data-act="add-car">＋ Publicar un coche</button></div></div>
     <div class="card" style="padding:8px 8px 0"><div class="tbl-wrap"><table class="tbl"><tr><th></th><th>Coche</th><th>Días</th><th>Precio</th><th>Vistas 7 d</th><th>♥ Me gusta</th><th>📸 Fotos</th><th>Clientes</th><th>Precio según la IA</th><th>Publicado en</th><th>Estado</th><th></th></tr>
     ${CARS.map(c=>{const s=iaSug(c);const leads=DB.leads.filter(l=>l.car===c.id).length;const dcol=c.dias>55?'t-red':c.dias>30?'t-amb':'t-ok';const pub=DB.pub?.[c.id]||{w:1,p:1,r:c.dias<40?1:0};
-      return `<tr><td><img class="thumb" src="${c.img}" alt=""></td><td><button class="in-name" data-act="interes" data-id="${c.id}"><b>${esc(c.nombre)}</b><br><small class="mut">${c.ano} · ${num(c.km)} km · ver interés →</small></button></td><td><span class="days-pill timer ${dcol}">${c.dias} d</span></td>
+      return `<tr><td><img class="thumb" src="${c.img}" alt=""></td><td><button class="in-name" data-act="interes" data-id="${c.id}"><b>${esc(c.nombre)}</b>${c.alta?` <span class="nuevo-b sm">Nuevo · ${Math.max(1,Math.round((Date.now()-c.altaAt)/60000))<60?Math.max(1,Math.round((Date.now()-c.altaAt)/60000))+' min':'hoy'}</span>`:''}<br><small class="mut">${c.ano} · ${num(c.km)} km · ver interés →</small></button></td><td><span class="days-pill timer ${dcol}">${c.dias} d</span></td>
       <td><b>${eur(c.precio)}</b>${c.antes?`<br><small class="mut"><s>${eur(c.antes)}</s></small>`:''}</td><td>${num(Interes.stats(c.id).vistas)}</td><td><b>${fmtK(likesOf(c.id))}</b></td><td>${Interes.stats(c.id).fotos}</td><td>${leads}</td>
       <td>${s?`<div class="ia-price"><span>Bajar a <b>${eur(s.p)}</b> (−${String(s.pct).replace('.',',')} %)</span><small class="mut">Mercado: ${eur(s.med)} de media</small><button class="btn btn-dark btn-xs" data-act="ia-price" data-id="${c.id}" style="align-self:flex-start">Aplicar</button></div>`:`<span class="timer t-ok">✓ En precio de mercado</span>`}</td>
       <td><div class="pub">${[['w','Web'],['p','Portales'],['r','Redes']].map(([k,t])=>`<label>${t}<span class="sw"><input type="checkbox" data-pub="${c.id}:${k}" ${pub[k]?'checked':''}><span></span></span></label>`).join('')}</div></td>
       <td><select data-est="${c.id}">${['disponible','reservado','vendido'].map(e=>`<option value="${e}" ${estado(c.id)===e?'selected':''}>${e[0].toUpperCase()+e.slice(1)}</option>`).join('')}</select></td>
-      <td><button class="btn btn-ghost btn-xs" data-act="post-car" data-id="${c.id}">◈ Crear anuncio</button></td></tr>`;}).join('')}</table></div></div>
+      <td><button class="btn btn-ghost btn-xs" data-act="post-car" data-id="${c.id}">◈ Crear anuncio</button>${c.alta&&Perm.can('precios')?`<button class="btn btn-ghost btn-xs" data-act="alta-deshacer" data-id="${c.id}" style="margin-top:6px">↶ Deshacer</button>`:''}</td></tr>`;}).join('')}</table></div></div>
     <p class="mut" style="font-size:13px;margin-top:12px">Lo que cambies aquí (precio, estado) se ve al momento en la web del cliente.</p>`;
   },
   after(el){

@@ -1,7 +1,7 @@
 /* ============ DEMO-CAR · permisos por trabajador (en la demo, sin contraseña: en la real, cada uno con su usuario) ============ */
 'use strict';
 const Perm=(()=>{
-  const VIEWS=[['inicio','Inicio'],['leads','Clientes'],['agenda','Agenda'],['equipo','Equipo'],['stock','Stock'],['redes','Redes sociales'],['campanas','Campañas'],['ia','Agente IA'],['resenas','Reseñas'],['tasaciones','Tasaciones'],['papeles','Papeles'],['mensajes','Mensajes'],['fichajes','Horas'],['ajustes','Ajustes']];
+  const VIEWS=[['inicio','Inicio'],['piloto','Piloto automático'],['leads','Clientes'],['agenda','Agenda'],['equipo','Equipo'],['stock','Stock'],['redes','Redes sociales'],['campanas','Campañas'],['ia','Agente IA'],['resenas','Reseñas'],['tasaciones','Tasaciones'],['papeles','Papeles'],['mensajes','Mensajes'],['fichajes','Horas'],['ajustes','Ajustes']];
   const CAPS=[['contratos','Preparar y firmar contratos'],['facturas','Emitir facturas'],['anular','Anular y rectificar'],['dni','Escanear DNI'],['masivo','Enviar a muchos clientes a la vez'],['horasEquipo','Ver y corregir las horas de todos'],['precios','Cambiar precios']];
   const BASE={
     jefe:'*',

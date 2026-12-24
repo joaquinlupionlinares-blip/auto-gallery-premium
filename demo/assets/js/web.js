@@ -10,13 +10,13 @@ $('#burger').onclick=()=>$('#wNav').classList.toggle('open');
 
 /* gente mirando (simulado) */
 (function live(){const el=$('#liveViewers');if(!el)return;let v=18+hash(new Date().getHours())%14;el.textContent=v;setInterval(()=>{v=clamp(v+Math.round((Math.random()-.45)*3),12,41);el.textContent=v;},4000);})();
-const vistasHoy=c=>4+(hash(c.id+new Date().toDateString())%19)+(c.dest<=3?8:0)+actCount('vista',c.id,1);
+const vistasHoy=c=>c.alta?actCount('vista',c.id,1):4+(hash(c.id+new Date().toDateString())%19)+(c.dest<=3?8:0)+actCount('vista',c.id,1);
 
 /* ---------- favoritos ---------- */
 const FAV_KEY='democar-favs';
 let FAVS=new Set(JSON.parse(localStorage.getItem(FAV_KEY)||'[]'));
 function toggleFav(id){const on=!FAVS.has(id);on?FAVS.add(id):FAVS.delete(id);localStorage.setItem(FAV_KEY,JSON.stringify([...FAVS]));
-  DB.likes[id]=(DB.likes[id]||0)+(on?1:-1);if(on)logAct('like',id);else{DB.act=DB.act.filter(a=>!(a.vid===VID&&a.t==='like'&&a.car===id));save();}
+  DB.likes[id]=(DB.likes[id]||0)+(on?1:-1);if(on){logAct('like',id);try{window.Piloto?.emit('like',{car:id});}catch(e){console.error(e);}}else{DB.act=DB.act.filter(a=>!(a.vid===VID&&a.t==='like'&&a.car===id));save();}
   updateFavUI();if(on)likePop(id);}
 function updateFavUI(){const n=FAVS.size;$('#favCount').hidden=!n;$('#favCount').textContent=n;$$('.fav[data-id]').forEach(b=>{b.classList.toggle('on',FAVS.has(b.dataset.id));const n=b.querySelector('.lk-n');if(n)n.textContent=fmtK(likesOf(b.dataset.id));});if(Ficha.car)$('#fbFav').classList.toggle('on',FAVS.has(Ficha.car.id));}
 $('#favBtn').onclick=()=>{
@@ -49,8 +49,8 @@ function carCard(c,i){
   if(c.tour)b.push('<span class="badge vr">360° + motor</span>');
   if(c.antes)b.push(`<span class="badge hot">−${eur(c.antes-c.precio)}</span>`);
   if(c.ev)b.push('<span class="badge eco">Eléctrico</span>');
-  if(c.dias<=10)b.push('<span class="badge">Recién llegado</span>');
-  return `<article class="car reveal" data-id="${c.id}" style="transition-delay:${(i%4)*60}ms">
+  if(c.alta)b.unshift('<span class="badge nuevo-b">Nuevo</span>');else if(c.dias<=10)b.push('<span class="badge">Recién llegado</span>');
+  return `<article class="car reveal${c.alta&&Date.now()-c.altaAt<180000?' car-in':''}" data-id="${c.id}" style="transition-delay:${(i%4)*60}ms">
     <div class="car-img"><img src="${c.img}" alt="${esc(c.nombre)}" loading="lazy"><div class="car-shine"></div>
       <div class="badges">${b.join('')}</div>
       <button class="fav lk ${FAVS.has(c.id)?'on':''}" data-id="${c.id}" aria-label="Me gusta"><b>♥</b><span class="lk-n">${fmtK(likesOf(c.id))}</span></button>
@@ -691,7 +691,7 @@ $('#revPrev').onclick=()=>$('#revTrack').scrollBy({left:-400,behavior:'smooth'})
 (function(){const H=[['Lunes a viernes','9:30 – 14:00 · 16:30 – 20:30'],['Sábado','10:00 – 14:00'],['Domingo','Cerrado · Lía responde 24 h']];const d=new Date().getDay();const i=d===0?2:d===6?1:0;
   const m=new Date().getHours()*60+new Date().getMinutes();const open=i===0?(m>=570&&m<840)||(m>=990&&m<1230):i===1?(m>=600&&m<840):false;
   $('#hours').innerHTML=H.map((h,k)=>`<span class="${k===i?'today':''}">${h[0]}</span><span class="${k===i?'today':''}">${h[1]}</span>`).join('')+`<span></span><span style="color:${open?'var(--ok)':'var(--warn)'};font-weight:700">${open?'● Abierto ahora':'● Cerrado ahora · reserva online'}</span>`;})();
-$('#credits').innerHTML='Créditos: fotos de BMW X5, BMW 330e, Mercedes-AMG C 43, Tesla Model 3, MINI, Golf GTI y Volvo XC40 de Dinkun Chen, Alexander-93 y Damian B Oh vía <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 4.0), con matrículas tapadas. Sonido del Macan S: Erwin Lindsen, CC BY 3.0. Interior 360°: Greg Zaal (Poly Haven), CC0. Coches de «La matrícula mágica» (Wikimedia Commons, matrículas tapadas): M 93 (CC BY-SA 3.0 DE), Mike Peel, EurovisionNim, Overlaet, Nicolas Völcker, Dinkun Chen y Benespit (CC BY-SA), Thomas doerfer (CC BY 3.0), Charles from Port Chester (CC BY 2.0) y OSX (dominio público). Foto de ejemplo de «Ponlo en tu puerta»: Steffen Mokosch, CC BY-SA 4.0. Códigos QR: qrcode (MIT).';
+$('#credits').innerHTML='Créditos: fotos de BMW X5, BMW 330e, Mercedes-AMG C 43, Tesla Model 3, MINI, Golf GTI y Volvo XC40 de Dinkun Chen, Alexander-93 y Damian B Oh vía <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 4.0), con matrículas tapadas. Sonido del Macan S: Erwin Lindsen, CC BY 3.0. Interior 360°: Greg Zaal (Poly Haven), CC0. Coches de «La matrícula mágica» (Wikimedia Commons, matrículas tapadas): M 93 (CC BY-SA 3.0 DE), Mike Peel, EurovisionNim, Overlaet, Nicolas Völcker, Dinkun Chen y Benespit (CC BY-SA), Thomas doerfer (CC BY 3.0), Charles from Port Chester (CC BY 2.0) y OSX (dominio público). Audi Q5 Sportback de «Publicar un coche»: Alexander Migl vía Wikimedia Commons (CC BY-SA 4.0), recortado sobre fondo de estudio y con matrícula de la demo. Foto de ejemplo de «Ponlo en tu puerta»: Steffen Mokosch, CC BY-SA 4.0. Códigos QR: qrcode (MIT).';
 
 /* ---------- bienvenida ---------- */
 function welcome(){

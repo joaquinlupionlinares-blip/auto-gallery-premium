@@ -1,5 +1,6 @@
 /* ============ DEMO-CAR · trastienda (2/2): redes, campañas, agente IA, reseñas, tasaciones ============ */
 'use strict';
+const USR=(BRAND.corto||'concesionario').toLowerCase().replace(/[^a-z0-9]+/g,'.'),INI=(BRAND.corto||'C').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const NETS={ig:['IG','n-ig','Instagram'],fb:['f','n-fb','Facebook'],tt:['TT','n-tt','TikTok'],gg:['G','n-gg','Google']};
 const netIco=(k,sz='')=>`<span class="nico ${NETS[k][1]}" style="${sz}">${NETS[k][0]}</span>`;
 
@@ -19,7 +20,7 @@ function capGen(c,tono,fmt){
     Cercano:`¿Te imaginas este ${c.modelo} en tu garaje? 😍\n\nLo tenemos listo: ${c.ano}, ${num(c.km)} km y en un estado de 10. Ven a probarlo cuando quieras, te lo dejamos con el depósito lleno ⛽\n\n💶 ${p}\n📲 Escríbenos y te lo enseñamos por videollamada.`,
     Urgente:`🔥 ÚLTIMOS DÍAS 🔥\n${c.nombre} ${c.ano}${c.antes?` ahora ${eur(c.antes-c.precio)} más barato`:''}.\n\nYa hay ${1+hash(c.id)%3} pruebas reservadas esta semana. Si lo quieres, no esperes.\n\n${p}\n👉 Reserva en la web en 30 segundos.`,
     Divertido:`POV: llegas a casa con un ${c.modelo} y tu vecino deja de regar las plantas 👀🌵\n\n${c.cv} CV · ${num(c.km)} km · ${c.ano}\n${p}\n\n¿A quién etiquetarías para que te lo regale? 🎁`};
-  const tags=['#demoCar','#'+c.marca.replace(/[^\w]/g,''),'#'+c.modelo.replace(/[^\w]/g,''),c.ev?'#cocheelectrico':'#cochesdeocasion','#'+c.tipo.toLowerCase(),'#kmcertificados'];
+  const tags=['#'+(BRAND.corto||'coches').replace(/[^\w]/g,''),'#'+c.marca.replace(/[^\w]/g,''),'#'+c.modelo.replace(/[^\w]/g,''),c.ev?'#cocheelectrico':'#cochesdeocasion','#'+c.tipo.toLowerCase(),'#kmcertificados'];
   return T[tono]+`\n\n${tags.join(' ')}`+(fmt==='Reel'?'\n🎵 Audio en tendencia: «Night Drive»':'');
 }
 BO.views.redes={
@@ -44,9 +45,9 @@ BO.views.redes={
   after(el){
     const prev=()=>{const c=carById(RS.car);const t=$('#rsTxt').value||'Tu texto aparecerá aquí…';
       $('#rsPrev').innerHTML=`<div class="phone"><div class="ig ${RS.fmt==='Historia'?'story':''}">${RS.fmt==='Historia'?'<div class="bars"><i></i><i></i><i></i></div>':''}
-        <div class="ig-h"><div class="av"><i>DC</i></div><b>demo.car</b><span style="margin-left:auto;opacity:.6">${RS.fmt==='Historia'?'ahora':'•••'}</span></div>
+        <div class="ig-h"><div class="av"><i>${INI}</i></div><b>${USR}</b><span style="margin-left:auto;opacity:.6">${RS.fmt==='Historia'?'ahora':'•••'}</span></div>
         <div class="ig-img"><img src="${c.img}" alt=""><div class="ovl">${esc(c.nombre)}<small>${eur(c.precio)} · desde ${eur(c.cuota)}/mes</small></div>${RS.fmt==='Reel'?'<div style="position:absolute;top:10px;right:10px;font-size:20px">▶</div>':''}</div>
-        ${RS.fmt==='Historia'?'<div class="sticker">🔗 Reservar prueba</div>':`<div class="ig-acts">♡ 💬 ➤<span style="margin-left:auto">⌑</span></div><div class="ig-cap"><b>demo.car</b> ${esc(t).slice(0,420)}${t.length>420?'… más':''}</div>`}</div></div>`;};
+        ${RS.fmt==='Historia'?'<div class="sticker">🔗 Reservar prueba</div>':`<div class="ig-acts">♡ 💬 ➤<span style="margin-left:auto">⌑</span></div><div class="ig-cap"><b>${USR}</b> ${esc(t).slice(0,420)}${t.length>420?'… más':''}</div>`}</div></div>`;};
     RS.prev=prev;prev();
     $('#rsCars',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;RS.car=b.dataset.id;$$('#rsCars button').forEach(x=>x.classList.toggle('on',x===b));prev();};
     $('#rsFmt',el).onclick=e=>{const b=e.target.closest('button');if(!b)return;RS.fmt=b.dataset.v;$$('#rsFmt button').forEach(x=>x.classList.toggle('on',x===b));prev();};
@@ -188,8 +189,8 @@ BO.views.resenas={
   html(){const pend=DB.resenas.filter(r=>!r.resp);
     return `<div class="bo-h"><div><h1>Reseñas</h1><p>Todas tus reseñas de Google en un sitio. La IA propone la respuesta y tú la publicas.</p></div></div>
     <div class="bo-grid g12"><div><div class="card"><div class="bigstar"><b>4,9</b><div class="dist">${[[5,86],[4,9],[3,2],[2,2],[1,1]].map(d=>`<div>${d[0]} ★<div class="meter"><i data-w="${d[1]}"></i></div>${d[1]} %</div>`).join('')}</div></div><p class="mut" style="font-size:13px;margin:14px 0 0">312 reseñas en Google · <b style="color:var(--ok)">+28 este mes</b></p></div>
-      <div class="card" style="margin-top:18px"><h3>Pedir reseñas en automático</h3><div class="skill"><i>💬</i><div><b>WhatsApp 7 días después de la entrega</b><small>Solo a clientes con buena experiencia</small></div><label class="sw"><input type="checkbox" checked id="rvAuto"><span></span></label></div>
-        <div class="wa" style="margin-top:12px"><div class="wa-msg">Hola Natalia 👋 ¿Qué tal con tu BMW X5? Si estás contenta, nos ayudaría muchísimo que nos dejaras una reseña: <u>g.page/demo-car</u> ⭐ ¡Gracias!<small>automático</small></div></div></div></div>
+      <div class="card" style="margin-top:18px"><h3>Pedir reseñas en automático</h3><div class="skill"><i>💬</i><div><b>WhatsApp 7 días después de la entrega</b><small>A todos los clientes, 7 días después de la entrega</small></div><label class="sw"><input type="checkbox" checked id="rvAuto"><span></span></label></div>
+        <div class="wa" style="margin-top:12px"><div class="wa-msg">Hola Natalia 👋 ¿Qué tal con tu BMW X5? Si estás contenta, nos ayudaría muchísimo que nos dejaras una reseña: <u>tu enlace de Google</u> ⭐ ¡Gracias!<small>automático</small></div></div></div></div>
       <div class="card"><h3>Reseñas recientes <small>${pend.length} sin responder</small></h3><div id="rvList">${DB.resenas.map(rvHtml).join('')}</div></div></div>`;},
   after(el){setTimeout(()=>$$('.meter i',el).forEach(m=>m.style.width=m.dataset.w+'%'),100);
     $('#rvAuto',el).onchange=e=>toast(e.target.checked?'Petición automática activada':'Petición automática desactivada');

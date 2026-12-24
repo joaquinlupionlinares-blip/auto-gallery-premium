@@ -21,7 +21,7 @@ const ACT_TXT={vista:['👁','Vio'],like:['♥','Le dio me gusta a'],motor:['�
 })();
 
 /* contadores: base de la demo + lo que pasa de verdad en este navegador */
-const likeBase=c=>22+hash(c.id+'l')%140+(c.tour?70:0)+(c.dest<=3?25:0);
+const likeBase=c=>c.alta?0:22+hash(c.id+'l')%140+(c.tour?70:0)+(c.dest<=3?25:0);
 function likesOf(id){const c=carById(id);return c?likeBase(c)+Math.max(0,DB.likes?.[id]||0):0;}
 function actCount(t,car,days=7){const t0=Date.now()-days*864e5;return (DB.act||[]).filter(a=>a.t===t&&(!car||a.car===car)&&a.at>=t0).length;}
 const fmtK=n=>n>=1000?(n/1000).toFixed(1).replace('.0','').replace('.',',')+' mil':String(n);
